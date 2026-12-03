@@ -119,7 +119,7 @@ git push origin main
 ```powershell
 $ver = (Get-Content -Raw BepInEx\plugins\BrownDustX\version.txt).Trim()
 gh release create "v$ver" `
-    --repo LLsetnow/BrownDustX `
+    --repo LLsetnow/BrownDustPlugin `
     --target main `
     --title "BrownDustX v$ver" `
     --notes "适配 BrownDust2 <gameVersion> 客户端。" `
