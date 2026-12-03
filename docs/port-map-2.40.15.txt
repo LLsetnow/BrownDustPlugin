@@ -1,0 +1,39 @@
+reflection	LobbyDecorationsLimit	System.Int32 ὥὯὫὪὭὥὥὢὧὯὦ::ὬὨὯὮὫὮὯὫὭὪὫ	System.Int32 ὭὯὭὥὢὨὣὣὦὥὨ::ὢὦὢὣὥὤὦὯὬὦὮ
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὭὧὦὮὯὬὢὪὢὮὧ::ὦὫὠὠὣὠὥὦὯὠὠ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὦὮὣὫὫὤὩὮὫὣὧ::ὧὧὪὠὦὣὩὧὯὯὪ(System.String,System.Action`1<UnityEngine.GameObject>)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὭὧὦὮὯὬὢὪὢὮὧ::ὧὥὤὪὧὬὩὮὨὫὢ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὦὮὣὫὫὤὩὮὫὣὧ::ὠὩὣὮὬὣὤὭὮὮὪ(System.String,System.Action`1<UnityEngine.GameObject>)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὭὧὦὮὯὬὢὪὢὮὧ::ὣὠὢὢὡὬὨὦὥὬὣ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὦὮὣὫὫὤὩὮὫὣὧ::ὫὪὭὨὫὢὬὢὤὦὠ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)
+member	ὯὠὨὡὭὯὥὡὭὨὥ InventoryManageUI::ὡὦὬὪὧὡὡὨὩὥὨ	ὤὧὧὢὬὢὢὩὯὧὫ InventoryManageUI::ὧὮὤὢὠὢὦὣὬὠὧ	GearExport::ShowButtonInEquipmentScreenOnly
+member	System.String ὭὧὦὮὯὬὢὪὢὮὧ::ὫὤὨὨὪὯὦὥὬὥὪ(System.String)	System.String ὦὮὣὫὫὤὩὮὫὣὧ::ὡὫὥὢὨὧὩὡὥὨὤ(System.String)	SpecialContent::GetJaydensFools
+member	SpineInteractionActionController SpineInteractionHintController::ὮὫὪὭὬὬὯὥὭὣὧ	SpineInteractionActionController SpineInteractionHintController::ὡὭὫὦὯὮὡὢὣὠὨ	FatedGuestHintsAlways::SupplyHintForCompletedGuest
+member	System.Boolean SpineInteractionHintController::ὤὣὥὪὫὦὧὮὮὥὯ(System.Int32,System.Int32,System.Int32)	System.Boolean SpineInteractionHintController::ὬὣὤὪὮὠὮὦὯὪὣ(System.Int32,System.Int32,System.Int32)	FatedGuestHintsAlways::SupplyHintForCompletedGuest
+member	Proto.Net.CharDBInfo CharListLoopScrollItem::ὡὤὫὬὯὯὨὫὦὯὤ	Proto.Net.CharDBInfo CharListLoopScrollItem::ὡὥὨὩὣὦὤὢὬὩὢ	FiendHunterCharOrdering::FixNumbering
+member	System.Boolean MenuUI::ὨὩὦὤὡὤὫὥὧὦὦ	System.Boolean MenuUI::ὡὦὩὢὪὤὬὥὠὦὬ	LobbySubtitles::BetterVoiceLinesSubtitlesThickness
+member	System.Void Rhythm.SpineHandlerSerializable::ὥὥὢὢὠὭὢὦὦὠὠ(Rhythm.SpineHandlerSerializable/ὨὡὤὧὠὭὮὩὬὫὭ,System.Boolean)	System.Void Rhythm.SpineHandlerSerializable::ὮὭὠὦὮὠὦὭὣὥὨ(Rhythm.SpineHandlerSerializable/ὤὤὤὦὧὤὥὪὭὢὥ,System.Boolean)	FeverTrigger::Update
+member	System.Lazy`1<System.Int32> Rhythm.RhythmHUD::ὠὩὩὨὢὥὤὭὠὬὬ	System.Lazy`1<System.Int32> Rhythm.RhythmHUD::ὧὭὬὨὯὮὦὣὥὫὮ	FeverTrigger::Update
+member	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὫὩὦὢὧὢὤὥὣὫὥ()	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὣὡὠὠὦὫὥὪὥὤὠ()	FeverTrigger::Update
+member	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὮὠὧὢὤὬὠὩὨὦὮ()	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὦὣὢὠὪὡὭὨὪὪὡ()	FeverTrigger::Update
+member	Cysharp.Threading.Tasks.UniTask ὦὥὠὬὢὯὣὠὫὯὦ::ὨὨὬὥὦὣὭὩὥὪὨ()	Cysharp.Threading.Tasks.UniTask ὪὠὩὤὪὭὥὫὠὨὧ::ὩὭὨὠὢὯὧὩὡὯὦ()	<>c::<AddBackButton>b__3_0
+member	System.Boolean Rhythm.RhythmHUD::ὤὡὯὢὥὨὨὠὤὧὬ	System.Boolean Rhythm.RhythmHUD::ὭὯὨὪὦὭὧὧὭὬὧ	<LoadPreviewMode>d__1::MoveNext
+member	System.Void Rhythm.RhythmHUD::ὮὩὬὥὡὨὣὦὪὬὧ()	System.Void Rhythm.RhythmHUD::ὠὠὨὤὪὯὪὣὤὡὪ()	<LoadPreviewMode>d__1::MoveNext
+member	System.Void ὧὠὮὢὣὨὧὪὪὨὨ::ὣὥὢὡὢὤὩὭὬὦὠ(ὧὦὬὤὨὤὧὩὡὬὭ,System.String)	System.Void ὡὡὧὯὫὤὭὩὠὣὣ::ὫὩὨὠὫὠὣὣὭὧὩ(ὩὩὤὣὥὡὩὪὪὭὧ,System.String)	OriginalGameBugFixes::ResetAllLocalSpineInteractions
+member	UnityEngine.GameObject LoadingUI::ὡὠὨὠὭὩὯὭὩὬὢ	UnityEngine.GameObject LoadingUI::ὬὬὯὥὪὠὡὧὢὮὢ	SkillCutsceneTweaks::FindLoadingImage
+member	T ὧὫὭὨὬὤὠὧὩὮὩ::ὯὧὮὣὤὪὯὮὦὭὭ()	T ὫὫὬὤὥὬὩὠὦὬὭ::ὣὯὢὨὬὡὡὫὭὬὮ()	SkillCutsceneTweaks::RefreshShowBgIllust
+member	System.String StoryMenuInfoBgIllustViewer::ὭὯὩὨὩὢὯὪὡὡὠ	System.String StoryMenuInfoBgIllustViewer::ὦὣὡὡὯὧὮὬὦὮὧ	SkillCutsceneTweaks::RefreshShowBgIllust
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὭὧὦὮὯὬὢὪὢὮὧ::ὣὠὢὢὡὬὨὦὥὬὣ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὦὮὣὫὫὤὩὮὫὣὧ::ὫὪὭὨὫὢὬὢὤὦὠ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass10_0::<GetDatingIllustSpinePrefab>b__1
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὭὧὦὮὯὬὢὪὢὮὧ::ὦὫὠὠὣὠὥὦὯὠὠ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὦὮὣὫὫὤὩὮὫὣὧ::ὧὧὪὠὦὣὩὧὯὯὪ(System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass8_0::<GetIllustSpinePrefab>b__1
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὭὧὦὮὯὬὢὪὢὮὧ::ὧὥὤὪὧὬὩὮὨὫὢ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὦὮὣὫὫὤὩὮὫὣὧ::ὠὩὣὮὬὣὤὭὮὮὪ(System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass9_0::<GetSpecialIllustSpinePrefab>b__1
+Harmony	InventoryManageUI::ὨὫὤὧὠὨὬὦὠὫὪ	InventoryManageUI::ὬὤὫὨὬὧὠὠὡὭὤ
+Harmony	ὪὢὩὦὭὡὭὯὠὣὥ::ὦὤὢὭὠὪὩὢὡὡὭ	ὠὪὧὢὤὡὦὭὭὣὯ::ὬὪὬὪὤὨὮὢὩὣὨ
+Harmony	SpineInteractionHintController::ὡὥὥὧὬὯὨὩὫὩὩ	SpineInteractionHintController::ὯὡὥὧὧὢὪὢὮὥὯ
+Harmony	SpineInteractionHintController::ὭὥὪὩὬὤὢὢὩὣὨ	SpineInteractionHintController::ὧὮὦὩὤὤὫὠὡὣὧ
+Harmony	SpineInteractionHintController::ὫὡὪὡὮὨὥὩὤὤὩ	SpineInteractionHintController::ὨὫὫὭὯὮὪὭὢὨὯ
+Harmony	MenuUI::ὡὬὪὥὢὫὦὭὧὤὫ	MenuUI::ὪὮὬὫὣὪὯὬὫὡὠ
+Harmony	LobbySettingPreviewUI::ὪὦὮὢὢὮὥὭὩὣὣ	LobbySettingPreviewUI::ὪὡὥὨὯὢὨὫὭὢὫ
+Harmony	LobbySettingUI::ὪὦὮὢὢὮὥὭὩὣὣ	LobbySettingUI::ὪὡὥὨὯὢὨὫὭὢὫ
+Harmony	LoadingUI::ὮὦὡὪὭὮὩὡὢὥὫ	LoadingUI::ὭὮὮὫὦὢὧὧὧὨὠ
+field use	System.Int32 ὥὯὫὪὭὥὥὢὧὯὦ::ὬὨὯὮὫὮὯὫὭὪὫ	System.Int32 ὭὯὭὥὢὨὣὣὦὥὨ::ὢὦὢὣὥὤὦὯὬὦὮ	8
+field use	System.Boolean MenuUI::ὨὩὦὤὡὤὫὥὧὦὦ	System.Boolean MenuUI::ὡὦὩὢὪὤὬὥὠὦὬ	36,3,3
+ordered	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὫὩὦὢὧὢὤὥὣὫὥ()	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὣὡὠὠὦὫὥὪὥὤὠ()
+ordered	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὮὠὧὢὤὬὠὩὨὦὮ()	Cysharp.Threading.Tasks.UniTaskVoid Rhythm.RhythmHUD::ὦὣὢὠὪὡὭὨὪὪὡ()
+ordered	System.Boolean Rhythm.RhythmHUD::ὤὡὯὢὥὨὨὠὤὧὬ	System.Boolean Rhythm.RhythmHUD::ὭὯὨὪὦὭὧὧὭὬὧ
+wrote 21 type refs, 20 member names, 11 literals
