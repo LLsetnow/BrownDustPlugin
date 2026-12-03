@@ -1,56 +1,26 @@
-# BrownDustX
+# BrownDustPlugin
 
-Brown Dust 2（棕色尘埃 2）PC 客户端的 BepInEx 模组加载插件分发与版本适配仓库。
+Brown Dust 2 的三个配套插件在此独立维护和发布。BD2ModManager 从本仓库安装插件。独立预览器继续由 [BD2ModPreview](https://github.com/LLsetnow/BD2ModPreview) 发布。
 
-- 当前适配版本：`2.40.15.1`（对应官方独立 PC 客户端 `BrownDust2_10000002` / 游戏版本 `2.40.15`）
-- 配套管理工具：[BD2ModManager](https://github.com/LLsetnow/BD2ModManager)
-- 相关工具总览：[neowiz](https://github.com/LLsetnow/neowiz)
+| 插件 | 用途 | 发布标签 |
+| --- | --- | --- |
+| [BrownDustX](plugins/BrownDustX/README.md) | BepInEx 模组加载插件及 PC 客户端适配 | `v<版本>` |
+| [BD2PreviewInteractions](plugins/BD2PreviewInteractions/README.md) | 约会场景与互动 | `dating-v<版本>` |
+| [BD2CostumeSkins](plugins/BD2CostumeSkins/README.md) | 服装皮肤映射 | `skins-v<版本>` |
 
-## 目录结构
+## 本地构建与发布
 
-```text
-BrownDustX/
-├── BepInEx/
-│   └── plugins/
-│       └── BrownDustX/
-│           ├── lynesth.bd2.browndustx.dll
-│           ├── K4os.Compression.LZ4.dll
-│           ├── version.txt
-│           ├── resources/
-│           └── volumes/
-├── docs/
-│   ├── game-update-guide.md
-│   └── port-map-2.40.15.txt
-├── scripts/
-│   └── package.ps1
-└── tools/
-    └── Port.cs
-```
+BrownDustX 使用 `plugins/BrownDustX/scripts/package.ps1`，继续发布 `BrownDustX-<版本>.zip`，并把该 Release 标记为仓库的 Latest。约会和皮肤插件各自发布，通过 `--latest=false` 保留 BrownDustX 的 Latest 入口。
 
-## 安装方式
-
-### 方式一：通过 BD2ModManager 从 GitHub 一键安装（推荐）
-
-1. 打开 **BD2ModManager**，进入左侧「模组加载器（Mod Loader）」页面。
-2. 先安装 **BepInEx**。
-3. 在 **BrownDustX** 一行点击「从 GitHub 安装（Install from GitHub）」，选择推荐版本即可自动下载并安装。
-
-### 方式二：手动下载压缩包安装
-
-1. 从本仓库 [Releases](https://github.com/LLsetnow/BrownDustX/releases) 下载对应版本的 `BrownDustX-<version>.zip`。
-2. 直接拖入 BD2ModManager 的「模组加载器」页面，或将压缩包内的 `BepInEx` 目录解压到游戏根目录（包含 `BrownDust II.exe` 的目录）。
-
-## 本地打包发布包
+约会或皮肤发布时，在 `plugin-versions.json`、对应项目的 `Version` 和 BepInEx 插件版本声明中更新版本。用带 BepInEx 引用的本地游戏目录构建。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/package.ps1
+.\scripts\package-plugin.ps1 -Plugin dating -GameRoot 'F:\Neowiz\Browndust2\Browndust2_10000001'
+.\scripts\package-plugin.ps1 -Plugin skins -GameRoot 'F:\Neowiz\Browndust2\Browndust2_10000001'
 ```
 
-脚本会读取 `BepInEx/plugins/BrownDustX/version.txt` 并在 `dist/` 下生成 `BrownDustX-<version>.zip`（使用正斜杠路径并包含 `BepInEx/plugins/BrownDustX/resources/` 目录项，兼容 BD2ModManager 自动校验与安装）。
+用与 [plugin-signing.pub](plugin-signing.pub) 匹配的 Tauri 签名密钥运行 `tauri signer sign --app-version <版本> <插件 ZIP>`。通过签名环境变量提供密钥和密码。上传 ZIP 与其 `.sig` 到对应标签的 Release。Manager 按 `plugin-versions.json` 确定对应下载，检查 ZIP 的签名和包内版本。准备好的 Release 应在版本清单通过 PR 合入 `main` 后可供下载。
 
-每次游戏版本更新后的完整适配、PE 版本号校验与 GitHub Release 发布步骤，见 [游戏版本更新后的 BrownDustX 维护与发布指南](docs/game-update-guide.md)。
+皮肤包携带 `costume-skins-default.json`。插件将同一文件嵌入 DLL，Manager 用发布包的副本更新固定映射，玩家的启停和选择保存在游戏安装中的 `settings.json`。约会场景和音频继续随 [Brown-Dust-2-Asset](https://github.com/LLsetnow/Brown-Dust-2-Asset) 更新。
 
-## 致谢与说明
-
-- 本仓库为 BrownDustX 的 PC 客户端版本适配与打包分发镜像，原始插件作者为 lynesth 及 BrownDustX 社区。
-- 模组与社区交流可前往 BrownDustX Discord：[https://discord.gg/B3Aqz6tDG2](https://discord.gg/B3Aqz6tDG2)。
+构建、验收和发布全部在本地进行。源码和版本清单通过 PR 合并到 `main`。
