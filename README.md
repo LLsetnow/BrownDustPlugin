@@ -19,6 +19,7 @@ BrownDustX/
 │           ├── resources/
 │           └── volumes/
 ├── docs/
+│   ├── game-update-guide.md
 │   └── port-map-2.40.15.txt
 ├── scripts/
 │   └── package.ps1
@@ -46,6 +47,8 @@ powershell -ExecutionPolicy Bypass -File scripts/package.ps1
 ```
 
 脚本会读取 `BepInEx/plugins/BrownDustX/version.txt` 并在 `dist/` 下生成 `BrownDustX-<version>.zip`（使用正斜杠路径并包含 `BepInEx/plugins/BrownDustX/resources/` 目录项，兼容 BD2ModManager 自动校验与安装）。
+
+每次游戏版本更新后的完整适配、PE 版本号校验与 GitHub Release 发布步骤，见 [游戏版本更新后的 BrownDustX 维护与发布指南](docs/game-update-guide.md)。
 
 ## 致谢与说明
 
