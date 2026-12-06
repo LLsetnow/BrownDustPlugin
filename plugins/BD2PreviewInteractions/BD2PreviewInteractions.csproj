@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>BD2PreviewInteractions</AssemblyName>
-    <Version>0.5.3</Version>
+    <Version>0.5.4</Version>
     <UseSharedCompilation>false</UseSharedCompilation>
     <CscToolPath>$(MSBuildProjectDirectory)\.build-tools\</CscToolPath>
     <CscToolExe>csc.cmd</CscToolExe>
@@ -15,6 +15,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="LocalSceneHost.cs" />
     <EmbeddedResource Include="data/modmanager.json" LogicalName="modmanager.json" />
     <Reference Include="BepInEx"><HintPath>$(BepInExDir)\BepInEx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(BepInExDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>

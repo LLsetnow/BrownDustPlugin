@@ -56,11 +56,11 @@ static class Port {
         "BrownDustX.HarmonyPatches.NoToCensorship",
         "BrownDustX.HarmonyPatches.SlapSlapPopNetworkBypass"
     };
-    const string OldGame = "2.39.10";
-    const string NewGame = "2.40.15";
-    const string LocalVersion = "2.40.15.1";
+    const string OldGame = "2.40.15";
+    const string NewGame = "2.40.16";
+    const string LocalVersion = "2.40.16.1";
     static string ConvertVersion(string value) {
-        return value.Replace(OldGame + ".2", LocalVersion).Replace(OldGame, NewGame);
+        return value.Replace(OldGame + ".1", LocalVersion).Replace(OldGame, NewGame);
     }
     static IEnumerable<MemberReference> Members(TypeDefinition t) {
         return t.Methods.Cast<MemberReference>().Concat(t.Fields);
@@ -190,7 +190,7 @@ static class Port {
         gen.Append(end);
         var start=main.Methods.Single(m=>m.Name=="Start");
         var startPoint=start.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="StartGetModsCoroutine");
-        Mark(start,startPoint,report,"Standalone PC 2.40.15: mod discovery started.");
+        Mark(start,startPoint,report,"Standalone PC 2.40.16: mod discovery started.");
         var startHandler=start.Body.ExceptionHandlers.Single(e=>e.HandlerType==ExceptionHandlerType.Catch);
         var ex=new VariableDefinition(startHandler.CatchType);
         start.Body.Variables.Add(ex);
@@ -218,7 +218,7 @@ static class Port {
         foreach (var instruction in code) { gen.InsertAfter(point,instruction); point=instruction; }
     }
 
-    static void RetargetHarmony(TypeDefinition[] types, Dictionary<string,TypeDefinition> oldTypes,
+    static void RetargetHarmony(ModuleDefinition module, TypeDefinition[] types, Dictionary<string,TypeDefinition> oldTypes,
                                 Dictionary<string,TypeDefinition> newTypes, Dictionary<string,string> typeMaps) {
         var allAttrs=types.SelectMany(t=>t.CustomAttributes.Concat(t.Methods.SelectMany(m=>m.CustomAttributes)));
         foreach (var attr in allAttrs.Where(a=>a.AttributeType.FullName=="HarmonyLib.HarmonyPatch")) {
@@ -243,6 +243,13 @@ static class Port {
                 var oldMethod=original.Methods.Single(m=>m.Name==oldName);
                 var newMethod=Match(oldMethod,current);
                 newSymbol=newMethod.Name;
+            }
+            if (decl.FullName != current.FullName) {
+                for (int i = 0; i < attr.ConstructorArguments.Count; i++) {
+                    var typeArgument = attr.ConstructorArguments[i];
+                    if (ReferenceEquals(typeArgument.Value, decl))
+                        attr.ConstructorArguments[i] = new CustomAttributeArgument(typeArgument.Type, module.ImportReference(current));
+                }
             }
             var argument=attr.ConstructorArguments[position];
             attr.ConstructorArguments[position]=new CustomAttributeArgument(argument.Type,newSymbol);
@@ -327,24 +334,28 @@ static class Port {
                 Console.WriteLine("unresolved\t"+fn.FullName+"\t"+e.Message);
             }
         }
-        RetargetHarmony(pTypes,oldTypes,newTypes,typeMaps);
+        RetargetHarmony(p,pTypes,oldTypes,newTypes,typeMaps);
         foreach(var log in matcherLog) Console.WriteLine(log);
         if(errors!=0) throw new InvalidOperationException("Unresolved direct references "+errors);
         foreach(var change in typeRewrites) change.Item1.Name=change.Item2.Name;
         foreach(var change in memberRewrites) change.Item1.Name=change.Item2;
         foreach(var change in literalRewrites) change.Item1.Operand=change.Item2;
         var main=pTypes.Single(t=>t.FullName=="BrownDustX.BrownDustX");
-        var retired=main.Methods.Single(m=>m.Name=="PatchAll").Body.Instructions.Single(i=>i.Operand is MethodReference && ((MethodReference)i.Operand).DeclaringType.FullName=="BrownDustX.HarmonyPatches.NoToCensorship");
-        retired.OpCode=OpCodes.Nop;
-        retired.Operand=null;
+        var retired=main.Methods.Single(m=>m.Name=="PatchAll").Body.Instructions.SingleOrDefault(i=>i.Operand is MethodReference && ((MethodReference)i.Operand).DeclaringType.FullName=="BrownDustX.HarmonyPatches.NoToCensorship");
+        if (retired != null) {
+            retired.OpCode=OpCodes.Nop;
+            retired.Operand=null;
+        }
         foreach(var type in p.Types.Where(t=>OutOfScope.Contains(t.FullName)).ToArray()) p.Types.Remove(type);
         foreach(var attribute in p.Assembly.CustomAttributes.Concat(pTypes.SelectMany(t=>t.CustomAttributes))) EditVersion(attribute);
         foreach(var field in pTypes.SelectMany(t=>t.Fields)) {
             var s=field.HasConstant?field.Constant as string:null;
             if(s!=null && s.Contains(OldGame)) field.Constant=ConvertVersion(s);
         }
-        AddDiagnostics(p,main,pTypes.Single(t=>t.FullName=="BrownDustX.HarmonyPatches.SpineReplacer"));
-        HideRetiredSetting(pTypes.Single(t=>t.FullName=="BrownDustX.Conf"));
+        if (!main.Methods.Any(m=>m.Name=="ReportPc02")) {
+            AddDiagnostics(p,main,pTypes.Single(t=>t.FullName=="BrownDustX.HarmonyPatches.SpineReplacer"));
+            HideRetiredSetting(pTypes.Single(t=>t.FullName=="BrownDustX.Conf"));
+        }
         p.Assembly.Name.Version=new Version(LocalVersion);
         p.Mvid=Guid.NewGuid();
         p.Write(args[4]);

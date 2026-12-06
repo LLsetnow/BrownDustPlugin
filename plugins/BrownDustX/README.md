@@ -2,7 +2,7 @@
 
 Brown Dust 2（棕色尘埃 2）PC 客户端的 BepInEx 模组加载插件分发与版本适配仓库。
 
-- 当前适配版本：`2.40.15.1`（对应官方独立 PC 客户端 `BrownDust2_10000002` / 游戏版本 `2.40.15`）
+- 当前适配版本：`2.40.16.1`（对应官方独立 PC 客户端 `BrownDust2_10000002` / 游戏版本 `2.40.16`）
 - 配套管理工具：[BD2ModManager](https://github.com/LLsetnow/BD2ModManager)
 - 相关工具总览：[neowiz](https://github.com/LLsetnow/neowiz)
 
@@ -20,7 +20,8 @@ BrownDustX/
 │           └── volumes/
 ├── docs/
 │   ├── game-update-guide.md
-│   └── port-map-2.40.15.txt
+│   ├── port-map-2.40.15.txt
+│   └── port-map-2.40.16.txt
 ├── scripts/
 │   └── package.ps1
 └── tools/
@@ -42,13 +43,15 @@ BrownDustX/
 
 ## 本地打包发布包
 
+在 `plugins/BrownDustX` 目录（或从仓库根目录指定 `plugins/BrownDustX/scripts/package.ps1`）执行：
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/package.ps1
+powershell -ExecutionPolicy Bypass -File plugins/BrownDustX/scripts/package.ps1
 ```
 
-脚本会读取 `BepInEx/plugins/BrownDustX/version.txt` 并在 `dist/` 下生成 `BrownDustX-<version>.zip`（使用正斜杠路径并包含 `BepInEx/plugins/BrownDustX/resources/` 目录项，兼容 BD2ModManager 自动校验与安装）。
+脚本会读取 `plugins/BrownDustX/BepInEx/plugins/BrownDustX/version.txt`，并在 `plugins/BrownDustX/dist/` 下生成 `BrownDustX-<version>.zip`（使用正斜杠路径并包含显式 `BepInEx/plugins/BrownDustX/resources/` 目录项，兼容 BD2ModManager 自动校验与安装；统一归档发版时可同步至仓库根目录 `dist/`）。
 
-每次游戏版本更新后的完整适配、PE 版本号校验与 GitHub Release 发布步骤，见 [游戏版本更新后的 BrownDustX 维护与发布指南](docs/game-update-guide.md)。
+每次游戏版本更新后的完整流程——包含基线备份、类型映射与 `Port.cs` 迁移、旧 `Assembly-CSharp.dll` 丢失时的应急基线还原、Windows PE `FileVersion` 同步、实测日志核验、`2.40.15` / `2.40.16` 适配记录与 GitHub Release 发布步骤——见 [游戏版本更新后的 BrownDustX 维护与发布指南](docs/game-update-guide.md)。
 
 ## 致谢与说明
 
