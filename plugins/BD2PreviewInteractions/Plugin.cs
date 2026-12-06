@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BD2PreviewInteractions;
 
-[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.3")]
+[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.4")]
 [BepInDependency("lynesth.bd2.browndustx", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -20,8 +20,6 @@ public sealed class Plugin : BaseUnityPlugin
 
     private Harmony? nativePatches;
     private Harmony? nativeRewardPatches;
-    private Harmony? previewPatches;
-    private Harmony? spinePatches;
     private MethodInfo? rawDataInstance;
     private MethodInfo? nativeRewardOwner;
     private MethodInfo? nativeSelectedId;
@@ -31,9 +29,6 @@ public sealed class Plugin : BaseUnityPlugin
     private List<int>? originalNativeIds;
     private List<int>? preparedNativeIds;
     private SpineInteractionUI? emptyNativeUi;
-    private DatingPreviewPanel? previewPanel;
-    private LocalSceneHost? host;
-    private LocalSceneHost? pendingHost;
     private ConfigEntry<bool> applyEnabledMods = null!;
     private ConfigEntry<bool> useNativeDatingEntries = null!;
     private string notice = "";
@@ -56,19 +51,6 @@ public sealed class Plugin : BaseUnityPlugin
             patches.Patch(SetUiMethod(), prefix: Hook(nameof(PrepareNativeEntries)));
         });
         if (nativePatches != null) nativeRewardPatches = Install("native-reward", InstallNativeRewardHook);
-        previewPatches = Install("preview", patches =>
-        {
-            patches.Patch(SetUiMethod(), prefix: Hook(nameof(PreparePreview)), postfix: Hook(nameof(ShowPreviewPanel)));
-            patches.Patch(RequireMethod(typeof(SpineInteractionUI), "OnDisable"), prefix: Hook(nameof(ClosePreviewPanel)));
-            patches.Patch(RequireMethod(typeof(SpineInteractionUI), "SetCharSelect", typeof(int), typeof(bool), typeof(bool)),
-                prefix: Hook(nameof(ReturnToNativeScene)));
-            foreach (var controller in new[] { typeof(SpineInteractionRecordController), typeof(SpineInteractionReplayController), typeof(SpineInteractionHintController) })
-            {
-                var onClick = AccessTools.Method(controller, "OnClickUI", new[] { typeof(GameObject) });
-                if (onClick?.ReturnType == typeof(bool)) patches.Patch(onClick, prefix: Hook(nameof(LocalPreviewClick)));
-            }
-        });
-        if (previewPatches != null) spinePatches = Install("spine", OfficialSpineData.Install);
     }
 
     private Harmony? Install(string name, Action<Harmony> install)
@@ -103,7 +85,7 @@ public sealed class Plugin : BaseUnityPlugin
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         // Game builds use different obfuscated names for the point reward helper.
         MethodInfo? claimReward = null;
-        foreach (var name in new[] { "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
+        foreach (var name in new[] { "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
         {
             claimReward = controller.GetMethod(name, flags, null, parameters, null);
             if (claimReward != null) break;
@@ -206,111 +188,14 @@ public sealed class Plugin : BaseUnityPlugin
     private IEnumerator CloseEmptyNativeUi(SpineInteractionUI ui)
     {
         yield return null;
-        if (ui == null || emptyNativeUi != ui || previewPanel?.Owner == ui) yield break;
+        if (ui == null || emptyNativeUi != ui) yield break;
         emptyNativeUi = null;
         ui.CloseUI();
         Notify("没有启用的约会入口");
     }
 
-    private static void PreparePreview()
-    {
-        var plugin = Instance;
-        if (plugin == null) return;
-        plugin.RemovePreviewPanel();
-        if (plugin.nativePatches == null) plugin.ReloadSettings();
-    }
-
-    private static void ShowPreviewPanel(SpineInteractionUI __instance)
-    {
-        var plugin = Instance;
-        if (plugin == null || !Settings.Enabled || !Settings.PEntriesEnabled) return;
-        try
-        {
-            plugin.previewPanel = new DatingPreviewPanel(__instance, Settings.Scenes.Values,
-                plugin.emptyNativeUi == __instance, plugin.OpenPreview, plugin.CloseLocal);
-        }
-        catch (Exception error)
-        {
-            plugin.Logger.LogWarning($"P preview panel unavailable: {error.GetBaseException().Message}");
-        }
-    }
-
-    private static void ClosePreviewPanel(SpineInteractionUI __instance)
-    {
-        var plugin = Instance;
-        if (plugin?.previewPanel?.Owner == __instance) plugin.RemovePreviewPanel();
-        if (plugin?.emptyNativeUi == __instance) plugin.emptyNativeUi = null;
-    }
-
-    private static void ReturnToNativeScene(SpineInteractionUI __instance)
-    {
-        var plugin = Instance;
-        if (plugin?.previewPanel?.Owner == __instance) plugin.CloseLocal();
-    }
-
-    private static bool LocalPreviewClick(ref bool __result)
-    {
-        if (Instance?.host?.IsOpen != true) return true;
-        __result = false;
-        return false;
-    }
-
-    private void OpenPreview(SceneSpec spec)
-    {
-        var ui = previewPanel?.Owner;
-        if (ui == null || !ui.isActiveAndEnabled) return;
-        var recording = AccessTools.Field(typeof(SpineInteractionUI), "_recordController")?.GetValue(ui) as SpineInteractionRecordController;
-        var replaying = AccessTools.Field(typeof(SpineInteractionUI), "_replayController")?.GetValue(ui) as SpineInteractionReplayController;
-        var isRecording = recording != null && AccessTools.Method(recording.GetType(), "get_IsRecording")?.Invoke(recording, null) is true;
-        var isReplaying = replaying != null && AccessTools.Method(replaying.GetType(), "get_IsReplaying")?.Invoke(replaying, null) is true;
-        if (isRecording || isReplaying)
-        {
-            Notify("请先停止官方录制或回放，再打开本地预览");
-            return;
-        }
-
-        pendingHost?.Close();
-        pendingHost = new LocalSceneHost(this, ui, spec, emptyNativeUi == ui);
-        Notify($"正在加载本地预览：{spec.Title}");
-        StartCoroutine(pendingHost.Open());
-    }
-
-    private void RemovePreviewPanel()
-    {
-        CloseLocal();
-        previewPanel?.Destroy();
-        previewPanel = null;
-    }
-
-    private void CloseLocal()
-    {
-        pendingHost?.Close();
-        pendingHost = null;
-        host?.Close();
-        host = null;
-    }
-
-    internal bool CommitLocal(LocalSceneHost next)
-    {
-        if (pendingHost != next) return false;
-        host?.Close();
-        host = next;
-        pendingHost = null;
-        return true;
-    }
-
-    private void LateUpdate()
-    {
-        host?.HideOtherVisuals();
-        previewPanel?.SetPreview(host?.IsOpen == true, pendingHost?.IsActive == true);
-    }
-
     private void OnDestroy()
     {
-        RemovePreviewPanel();
-        LocalAvatar.ReleaseAssets();
-        spinePatches?.UnpatchSelf();
-        previewPatches?.UnpatchSelf();
         nativeRewardPatches?.UnpatchSelf();
         nativePatches?.UnpatchSelf();
         Instance = null;
