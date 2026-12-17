@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BD2PreviewInteractions;
 
-[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.4")]
+[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.6")]
 [BepInDependency("lynesth.bd2.browndustx", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -20,10 +20,13 @@ public sealed class Plugin : BaseUnityPlugin
 
     private Harmony? nativePatches;
     private Harmony? nativeRewardPatches;
+    private Harmony? animFallbackPatches;
     private MethodInfo? rawDataInstance;
     private MethodInfo? nativeRewardOwner;
     private MethodInfo? nativeSelectedId;
     private MethodInfo? nativeInteractionId;
+    private FieldInfo? controllerSpineField;
+    private readonly HashSet<string> loggedAnimFallbacks = new(StringComparer.Ordinal);
     private SpineInteractionUI? nativeListOwner;
     private Dictionary<int, int>? addedNativeEntries;
     private List<int>? originalNativeIds;
@@ -51,6 +54,7 @@ public sealed class Plugin : BaseUnityPlugin
             patches.Patch(SetUiMethod(), prefix: Hook(nameof(PrepareNativeEntries)));
         });
         if (nativePatches != null) nativeRewardPatches = Install("native-reward", InstallNativeRewardHook);
+        animFallbackPatches = Install("anim-fallback", InstallVersionedAnimFallbackHooks);
     }
 
     private Harmony? Install(string name, Action<Harmony> install)
@@ -85,7 +89,7 @@ public sealed class Plugin : BaseUnityPlugin
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         // Game builds use different obfuscated names for the point reward helper.
         MethodInfo? claimReward = null;
-        foreach (var name in new[] { "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
+        foreach (var name in new[] { "ὭὧὩὡὤὢὩὪὯὭὭ", "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
         {
             claimReward = controller.GetMethod(name, flags, null, parameters, null);
             if (claimReward != null) break;
@@ -95,6 +99,45 @@ public sealed class Plugin : BaseUnityPlugin
         nativeInteractionId = RequireMethod(controller, "get_CurInteractionGroupId");
         nativeSelectedId = RequireMethod(typeof(SpineInteractionUI), "get_CurrentSelectItemId");
         patches.Patch(claimReward, prefix: Hook(nameof(NativeRewardPrefix)));
+    }
+
+    private void InstallVersionedAnimFallbackHooks(Harmony patches)
+    {
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+        var controller = typeof(SpineInteractionActionController);
+
+        FieldInfo? spineField = null;
+        foreach (var field in controller.GetFields(flags))
+        {
+            if (field.FieldType == typeof(SpineAnimationObject))
+            {
+                if (spineField != null) throw new AmbiguousMatchException("Multiple SpineAnimationObject fields on SpineInteractionActionController");
+                spineField = field;
+            }
+        }
+        controllerSpineField = spineField ?? throw new MissingFieldException(controller.FullName, nameof(SpineAnimationObject));
+
+        MethodInfo? resolveGroupAnim = null;
+        foreach (var method in controller.GetMethods(flags))
+        {
+            if (method.ReturnType != typeof(string)) continue;
+            var ps = method.GetParameters();
+            if (ps.Length == 2 && ps[0].ParameterType == typeof(SpineInteractionGroupData) && ps[1].ParameterType == typeof(string))
+            {
+                if (resolveGroupAnim != null) throw new AmbiguousMatchException("Multiple group animation resolver methods on SpineInteractionActionController");
+                resolveGroupAnim = method;
+            }
+        }
+        if (resolveGroupAnim == null) throw new MissingMethodException(controller.FullName, "ResolveVersionedAnimation");
+        patches.Patch(resolveGroupAnim, postfix: Hook(nameof(ControllerVersionedAnimPostfix)));
+
+        var pointAnimMethod = RequireMethod(
+            typeof(SpineInteractionPoint),
+            "GetAnimationMotionName",
+            typeof(string),
+            typeof(int),
+            typeof(SpineAnimationObject));
+        patches.Patch(pointAnimMethod, finalizer: Hook(nameof(PointVersionedAnimFinalizer)));
     }
 
     private void ReloadSettings()
@@ -185,6 +228,59 @@ public sealed class Plugin : BaseUnityPlugin
         }
     }
 
+    private static void ControllerVersionedAnimPostfix(SpineInteractionActionController __instance, string __1, ref string __result)
+    {
+        var plugin = Instance;
+        if (plugin?.controllerSpineField == null || string.IsNullOrEmpty(__result) || string.Equals(__result, __1, StringComparison.Ordinal))
+            return;
+
+        try
+        {
+            if (plugin.controllerSpineField.GetValue(__instance) is not SpineAnimationObject spine || spine == null)
+                return;
+            if (VersionedAnimationFallback.TryResolveMissing(__1, __result, spine.HasAnimation, out var fallback))
+            {
+                var requested = __result;
+                __result = fallback;
+                plugin.LogAnimFallbackOnce(requested, fallback);
+            }
+        }
+        catch (Exception error)
+        {
+            plugin.Logger.LogWarning($"Versioned dating animation fallback failed: {error.GetBaseException().Message}");
+        }
+    }
+
+    private static Exception? PointVersionedAnimFinalizer(Exception? __exception, string __0, SpineAnimationObject? __2, ref string __result)
+    {
+        if (__exception == null || __2 == null || string.IsNullOrEmpty(__0))
+            return __exception;
+
+        var plugin = Instance;
+        try
+        {
+            if (VersionedAnimationFallback.TryResolvePointException(__0, __exception.Message, __2.HasAnimation, out var fallback))
+            {
+                __result = fallback;
+                plugin?.LogAnimFallbackOnce(__0 + " (point)", fallback);
+                return null;
+            }
+        }
+        catch (Exception error)
+        {
+            plugin?.Logger.LogWarning($"Point versioned animation fallback failed: {error.GetBaseException().Message}");
+        }
+
+        return __exception;
+    }
+
+    private void LogAnimFallbackOnce(string requested, string fallback)
+    {
+        var key = requested + "->" + fallback;
+        if (loggedAnimFallbacks.Add(key))
+            Logger.LogInfo($"Fallback missing versioned dating animation '{requested}' -> '{fallback}'.");
+    }
+
     private IEnumerator CloseEmptyNativeUi(SpineInteractionUI ui)
     {
         yield return null;
@@ -196,6 +292,7 @@ public sealed class Plugin : BaseUnityPlugin
 
     private void OnDestroy()
     {
+        animFallbackPatches?.UnpatchSelf();
         nativeRewardPatches?.UnpatchSelf();
         nativePatches?.UnpatchSelf();
         Instance = null;
