@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.2")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.3")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
