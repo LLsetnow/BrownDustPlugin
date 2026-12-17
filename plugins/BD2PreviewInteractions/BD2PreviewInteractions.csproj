@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AssemblyName>BD2PreviewInteractions</AssemblyName>
-    <Version>0.5.4</Version>
+    <Version>0.5.6</Version>
     <UseSharedCompilation>false</UseSharedCompilation>
     <CscToolPath>$(MSBuildProjectDirectory)\.build-tools\</CscToolPath>
     <CscToolExe>csc.cmd</CscToolExe>
