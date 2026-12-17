@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BD2PreviewInteractions;
 
-[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.6")]
+[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.7")]
 [BepInDependency("lynesth.bd2.browndustx", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -19,6 +19,7 @@ public sealed class Plugin : BaseUnityPlugin
     internal static LocalInteractionSettings Settings { get; private set; } = new();
 
     private Harmony? nativePatches;
+    private Harmony? nativeUnlockPatches;
     private Harmony? nativeRewardPatches;
     private Harmony? animFallbackPatches;
     private MethodInfo? rawDataInstance;
@@ -28,9 +29,10 @@ public sealed class Plugin : BaseUnityPlugin
     private FieldInfo? controllerSpineField;
     private readonly HashSet<string> loggedAnimFallbacks = new(StringComparer.Ordinal);
     private SpineInteractionUI? nativeListOwner;
-    private Dictionary<int, int>? addedNativeEntries;
+    private Dictionary<int, int>? localOnlyEntries;
     private List<int>? originalNativeIds;
     private List<int>? preparedNativeIds;
+    private List<int>? nativeVisibleIds;
     private SpineInteractionUI? emptyNativeUi;
     private ConfigEntry<bool> applyEnabledMods = null!;
     private ConfigEntry<bool> useNativeDatingEntries = null!;
@@ -54,6 +56,7 @@ public sealed class Plugin : BaseUnityPlugin
             patches.Patch(SetUiMethod(), prefix: Hook(nameof(PrepareNativeEntries)));
         });
         if (nativePatches != null) nativeRewardPatches = Install("native-reward", InstallNativeRewardHook);
+        if (nativeRewardPatches != null) nativeUnlockPatches = Install("native-unlock", InstallNativeUnlockHook);
         animFallbackPatches = Install("anim-fallback", InstallVersionedAnimFallbackHooks);
     }
 
@@ -81,6 +84,31 @@ public sealed class Plugin : BaseUnityPlugin
         AccessTools.Method(type, name, parameters) ?? throw new MissingMethodException(type.FullName, name);
 
     private static HarmonyMethod Hook(string name) => new HarmonyMethod(typeof(Plugin), name);
+
+    private static void InstallNativeUnlockHook(Harmony patches)
+    {
+        var owner = typeof(SpineInteractionUI).Assembly.GetType("ὣὥὯὤὡὤὨὠὢὨὢ", true)!;
+        var output = typeof(int).MakeByRefType();
+        var check = RequireMethod(owner, "ὢὧὭὠὬὨὧὫὦὨὦ", typeof(Proto.Design.common.LobbySettingItemTable), output, output);
+        if (!check.IsStatic || check.ReturnType != typeof(bool) ||
+            !check.GetParameters()[1].IsOut || !check.GetParameters()[2].IsOut)
+            throw new MissingMethodException("Native dating episode check");
+        patches.Patch(check, postfix: Hook(nameof(NativeUnlockPostfix)));
+    }
+
+    private static void NativeUnlockPostfix(Proto.Design.common.LobbySettingItemTable? __0,
+        int __1, int __2, ref bool __result)
+    {
+        var plugin = Instance;
+        if (__result || plugin == null || plugin.nativeListOwner == null ||
+            plugin.localOnlyEntries == null || plugin.nativeVisibleIds == null ||
+            !NativeDatingEntries.CanPreview(__0, __1, __2, plugin.nativeVisibleIds)) return;
+
+        // Protect the local selection before the UI can start the interaction.
+        plugin.localOnlyEntries[__0!.Id] = __0.InteractionId;
+        __result = true;
+        plugin.Logger.LogInfo($"Local dating preview: item {__0.Id}, group {__1}, episode {__2}.");
+    }
 
     private void InstallNativeRewardHook(Harmony patches)
     {
@@ -160,8 +188,9 @@ public sealed class Plugin : BaseUnityPlugin
         var visible = plugin.BuildNativeList(incoming, out var added);
         plugin.preparedNativeIds = ReferenceEquals(visible, incoming) ? null : visible;
         plugin.originalNativeIds = plugin.preparedNativeIds == null ? null : incoming;
-        plugin.addedNativeEntries = added;
-        plugin.nativeListOwner = added is { Count: > 0 } ? __instance : null;
+        plugin.localOnlyEntries = added ?? new Dictionary<int, int>();
+        plugin.nativeListOwner = Settings.Enabled && Settings.NativeEntriesEnabled ? __instance : null;
+        plugin.nativeVisibleIds = visible ?? incoming ?? new List<int>();
         if (ReferenceEquals(visible, __1)) return true;
 
         __1 = visible ?? new List<int>();
@@ -211,7 +240,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static bool NativeRewardPrefix(SpineInteractionActionController __instance)
     {
         var plugin = Instance;
-        if (plugin?.addedNativeEntries is not { Count: > 0 } added) return true;
+        if (plugin?.localOnlyEntries is not { Count: > 0 } added) return true;
 
         try
         {
@@ -293,6 +322,7 @@ public sealed class Plugin : BaseUnityPlugin
     private void OnDestroy()
     {
         animFallbackPatches?.UnpatchSelf();
+        nativeUnlockPatches?.UnpatchSelf();
         nativeRewardPatches?.UnpatchSelf();
         nativePatches?.UnpatchSelf();
         Instance = null;

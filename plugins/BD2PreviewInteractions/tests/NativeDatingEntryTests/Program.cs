@@ -50,4 +50,13 @@ NativeDatingEntries.AppendConfigured(empty, new[] { "illust_dating9", "illust_da
 if (!empty.SequenceEqual(new[] { 99, 77 }))
     throw new Exception("An empty incoming list must receive configured entries in settings order");
 
-Console.WriteLine("Passed 10 native dating list checks");
+if (!NativeDatingEntries.CanPreview(rows[1], 1, 10, visible) ||
+    !NativeDatingEntries.CanPreview(rows[2], 2, 10, visible) ||
+    NativeDatingEntries.CanPreview(rows[1], -1, -1, visible) ||
+    NativeDatingEntries.CanPreview(rows[1], 1, 0, visible) ||
+    NativeDatingEntries.CanPreview(rows[4], 1, 10, visible) ||
+    NativeDatingEntries.CanPreview(Row(100, "Illust_lobby", 2, 123), 1, 10, visible) ||
+    NativeDatingEntries.CanPreview(null, 1, 10, visible))
+    throw new Exception("Preview only visible dating rows with valid episode requirements");
+
+Console.WriteLine("Passed native dating list and local preview checks");
