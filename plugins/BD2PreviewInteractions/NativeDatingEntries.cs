@@ -7,6 +7,11 @@ namespace BD2PreviewInteractions;
 
 internal static class NativeDatingEntries
 {
+    internal static bool CanPreview(LobbySettingItemTable? row, int group, int episode, List<int> visible) =>
+        group > 0 && episode > 0 && row != null && row.Type == 2 && row.InteractionId > 0 &&
+        row.InteractionResourceName.StartsWith("Illust_dating", StringComparison.OrdinalIgnoreCase) &&
+        visible.Contains(row.Id);
+
     internal static List<int> Filter(IEnumerable<int> incomingIds, IEnumerable<LobbySettingItemTable> rows,
         bool enabled, HashSet<string> hiddenScenes)
     {
