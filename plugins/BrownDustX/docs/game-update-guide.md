@@ -4,7 +4,7 @@
 
 > **仓库目录约定（`LLsetnow/BrownDustPlugin`）**
 >
-> - 本地仓库根目录：`F:\Neowiz\BrownDustX`（远程：`https://github.com/LLsetnow/BrownDustPlugin`）
+> - 本地仓库根目录：`F:\Neowiz\BrownDustPlugin`（远程：`https://github.com/LLsetnow/BrownDustPlugin`）
 > - BrownDustX 子目录：`plugins/BrownDustX/`
 >   - 运行时文件：`plugins/BrownDustX/BepInEx/plugins/BrownDustX/`
 >   - 迁移工具与脚本：`plugins/BrownDustX/tools/Port.cs`、`plugins/BrownDustX/scripts/package.ps1`
@@ -13,6 +13,65 @@
 
 ---
 
+## 本地复跑 2.40.16 → 2.41.12（BrownDustX 2.41.12.1）
+
+以下命令在 PowerShell 7 的 BrownDustPlugin 仓库根目录执行。使用本次适配的 `tools/Port.cs` 和 `tools/update-pe-24112.py`，先确认本地有这两个版本的工具。后文的旧版本示例仅供追溯。约会插件另见[本地更新步骤](../../BD2PreviewInteractions/README.md#本地更新与验证)。
+
+### 1. 分清输入和输出
+
+本机 `dist/backups/game-2.41.12/` 保存的是升级插件时的现场。无版本前缀的 DLL 和 version.txt 是替换前的 **2.40.16.1**，同目录 Assembly-CSharp.dll 已是 **2.41.12**。旧游戏程序集要从 game-2.40.16 取。不要把已安装的 2.41.12.1 再当迁移输入。下次升级前另存当前游戏程序集和配套插件，避免覆盖这两套基线。
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$game = 'F:\Neowiz\Browndust2\BrownDust2_10000002'
+$core = "$game\BepInEx\core"
+$src = "$PWD\plugins\BrownDustX"
+$rel = 'BepInEx\plugins\BrownDustX'
+$dll = 'lynesth.bd2.browndustx.dll'
+$base = "$PWD\dist\backups\game-2.41.12"
+$old = "$PWD\dist\backups\game-2.40.16\Assembly-CSharp.dll"
+$new = "$game\BrownDust II_Data\Managed\Assembly-CSharp.dll"
+$audit = 'F:\Neowiz\releases\BrownDustX_2.41.12_Compatibility\Test-BrownDustXCompatibility.ps1'
+$out = (New-Item -ItemType Directory -Path "dist\port-$([guid]::NewGuid())").FullName
+if ((Get-FileHash $new).Hash -ne (Get-FileHash "$base\Assembly-CSharp.dll").Hash) { throw '客户端已变化' }
+if ([Reflection.AssemblyName]::GetAssemblyName("$base\$dll").Version.ToString() -ne '2.40.16.1') { throw '基线不符' }
+Copy-Item "$core\Mono.Cecil.dll" $out
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo "/out:$out\Port.exe" "/reference:$out\Mono.Cecil.dll" "$src\tools\Port.cs"
+if ($LASTEXITCODE) { throw '编译失败' }
+& "$out\Port.exe" "$base\$dll" $old $new $core "$out\$dll" | Tee-Object -FilePath "$out\port-map.txt"
+if ($LASTEXITCODE) { throw '检查映射日志' }
+python "$src\tools\update-pe-24112.py" "$out\$dll"
+if ($LASTEXITCODE) { throw 'PE 版本写入失败' }
+(Get-Item "$out\$dll").VersionInfo | Select-Object FileVersion,ProductVersion
+[Reflection.AssemblyName]::GetAssemblyName("$out\$dll").Version.ToString()
+pwsh -NoProfile -File $audit -GameRoot $game -PluginPath "$out\$dll"
+if ($LASTEXITCODE) { throw '引用审计未通过' }
+```
+
+第四个参数是依赖目录。工具自动匹配类型，检查输出中类型候选分数、Harmony 目标、反射字符串及成员映射。本次写入 11 个类型引用、13 个成员名和 12 个字符串，记录在 `docs/port-map-2.41.12.txt`。本地版移除了 LobbyDecorationsLimit 和 Minigame_SlapSlapPop，旧版的 152/150 个引用与本版的 146/127 个不能直接比较。新报告两项 unresolved 均应为 0。文件及程序集版本均应为 2.41.12.1，产品版本为 2.41.12.1+local.pc02。
+
+下次迁移需重新核对 Port.cs 的 OldGame、NewGame、LocalVersion、诊断文本及匹配结果。PE 脚本写死了本次新旧版本及等长字符串，不能原样用于下一版。审计脚本在本机 releases 目录，未随仓库分发。
+
+### 2. 打包、安装与回退
+
+检查映射和版本后，在任务目录替换 `$src\$rel` 下的 DLL，把 version.txt 写成 2.41.12.1，将本次输出日志保存为对应版本的映射记录。核对原目录分支和差异，仅同步本次文件。回到原仓库根目录，在同一会话继续执行，重新指定原目录路径。
+
+```powershell
+Set-Location F:\Neowiz\BrownDustPlugin
+$src = "$PWD\plugins\BrownDustX"
+& "$src\scripts\package.ps1"
+if (Get-Process 'BrownDust II' -ErrorAction SilentlyContinue) { throw '请先退出游戏' }
+$backup = (New-Item -ItemType Directory -Path "dist\backup-bdx-$([guid]::NewGuid())").FullName
+Copy-Item "$game\$rel\$dll","$game\$rel\version.txt",$new $backup
+Copy-Item "$src\$rel\$dll","$src\$rel\version.txt" "$game\$rel"
+pwsh -NoProfile -File $audit -GameRoot $game
+if ($LASTEXITCODE) { throw '安装后引用审计失败' }
+Start-Process "$game\BrownDust II.exe" -WorkingDirectory $game
+```
+
+包位于 `plugins/BrownDustX/dist/BrownDustX-2.41.12.1.zip`。核对本次 BepInEx/LogOutput.log 中的 `Loading [BrownDustX 2.41.12.1]`、`mod discovery started` 和 `standing, special and dating Spine hooks installed`，再实际打开已启用 Mod 的角色和约会场景。回退时退出游戏，从本次 $backup 仅还原 DLL 和 version.txt，保留 mods、resources 和配置。旧插件在新客户端有已知引用错误，恢复旧文件只能还原现场。
+
+
 ## 0. 升级前 / 每次适配后强制备份基线
 
 官方启动器会直接覆写客户端目录。**每次启动客户端更新前，以及每次刚完成新版本适配后**，都必须备份当前已适配版本的 `Assembly-CSharp.dll` 与已安装插件，避免下次升级时失去旧版程序集基线。
@@ -20,7 +79,7 @@
 ```powershell
 $gameVersion = '2.40.16' # 改为当前已适配的游戏版本
 $gameRoot = 'F:\Neowiz\Browndust2\BrownDust2_10000002'
-$backupDir = "F:\Neowiz\BrownDustX\dist\backups\game-$gameVersion"
+$backupDir = "F:\Neowiz\BrownDustPlugin\dist\backups\game-$gameVersion"
 
 New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
 Copy-Item -LiteralPath (Join-Path $gameRoot 'BrownDust II_Data\Managed\Assembly-CSharp.dll') `
@@ -136,7 +195,7 @@ Copy-Item -LiteralPath $cecil -Destination (Join-Path $work 'Mono.Cecil.dll') -F
     '<oldPluginDll>' `
     '<oldAssemblyCSharp>' `
     '<newAssemblyCSharp>' `
-    '<typeMapFile>' `
+    'F:\Neowiz\Browndust2\BrownDust2_10000002\BepInEx\core' `
     "$work\lynesth.bd2.browndustx.dll" | Tee-Object -FilePath "$work\port-output.txt"
 ```
 
@@ -172,11 +231,11 @@ Copy-Item -LiteralPath $cecil -Destination (Join-Path $work 'Mono.Cecil.dll') -F
 
 **关键步骤（漏做会导致 BD2ModManager 判定为「版本过旧」）：**
 
-- `Mono.Cecil` 重写 DLL 后只会更新 .NET 的 `AssemblyVersion`、`[BepInPlugin]` 和自定义特性，**不会**更新 Win32 `.rsrc` 节里的 `VS_VERSIONINFO`（`FileVersion` / `ProductVersion`）。
+- `Mono.Cecil` 重写 DLL 后只会更新 .NET 的 `AssemblyVersion`、`[BepInPlugin]` 和自定义特性，**不会**更新 Win32 `.rsrc` 节里的 `VS_VERSION_INFO`（`FileVersion` / `ProductVersion`）。
 - **BD2ModManager 的「模组加载器」是通过读取 DLL 的 Windows `FileVersion` 判断版本的**。如果漏改 `.rsrc`，游戏内虽会加载新版，但 ModManager 仍显示旧版本号并标为「版本过旧」。
 
 修补与校验要求：
-1. 在 PE 文件的 `.rsrc` 节定位 UTF-16LE 的 `VS_VERSIONINFO\0`，4 字节对齐后校验 `VS_FIXEDFILEINFO` 签名 `0xFEEF04BD`（并确认 PE 证书目录为空，避免破坏数字签名）。
+1. 在 PE 文件的 `.rsrc` 节定位 UTF-16LE 的 `VS_VERSION_INFO\0`，4 字节对齐后校验 `VS_FIXEDFILEINFO` 签名 `0xFEEF04BD`（并确认 PE 证书目录为空，避免破坏数字签名）。
 2. 更新两处版本数据：
    - **二进制固定版本号**：在 `VS_FIXEDFILEINFO` 偏移 `+8`（`dwFileVersionMS`/`LS`）与 `+16`（`dwProductVersionMS`/`LS`）各写入小端序 `(major << 16) | minor` 与 `(build << 16) | revision`（例如 `2.40.16.1` → `(2<<16)|40` 与 `(16<<16)|1`）。
    - **字符串版本信息**：更新 `StringFileInfo` 中 UTF-16LE 的 `FileVersion`（如 `2.40.16.1`）与 `ProductVersion`（如 `2.40.16.1+local.pc02`），确认新字符串字节长度不超过原有槽位容量、清零剩余字节并同步更新对应的 `wValueLength`（UTF-16 字符数，位于键名前 4 字节）。
@@ -213,7 +272,7 @@ Copy-Item -LiteralPath $cecil -Destination (Join-Path $work 'Mono.Cecil.dll') -F
 
 ## 4. 打包与压缩包校验
 
-在仓库根目录 `F:\Neowiz\BrownDustX` 执行打包脚本（**务必附带 `-ExecutionPolicy Bypass`**，否则 Windows 默认执行策略会报 `running scripts is disabled on this system`）：
+在仓库根目录 `F:\Neowiz\BrownDustPlugin` 执行打包脚本（**务必附带 `-ExecutionPolicy Bypass`**，否则 Windows 默认执行策略会报 `running scripts is disabled on this system`）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File plugins/BrownDustX/scripts/package.ps1
@@ -341,4 +400,4 @@ gh release create "v$ver" `
 - **关键改动**：
   1. 复用原有 BepInEx `5.4.22` x64 框架至独立 PC 客户端 `BrownDust2_10000002`。
   2. 移除并隐藏独立 PC 版不再适用的 `NoToCensorship`（`REMOVE CENSORSHIP` 配置项）及关联的 `SlapSlapPopNetworkBypass` 补丁，注入 `ReportPc02` 启动诊断日志。
-  3. 修正 Win32 `.rsrc` 中的 `VS_VERSIONINFO`（`FileVersion` / `ProductVersion`），解决 BD2ModManager 仍显示 `2.39.10.2` 并标记版本过旧的问题。
+  3. 修正 Win32 `.rsrc` 中的 `VS_VERSION_INFO`（`FileVersion` / `ProductVersion`），解决 BD2ModManager 仍显示 `2.39.10.2` 并标记版本过旧的问题。

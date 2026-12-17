@@ -53,12 +53,14 @@ static class Port {
     }
 
     static readonly HashSet<string> OutOfScope = new HashSet<string> {
+        "BrownDustX.HarmonyPatches.LobbyDecorationsLimit",
+        "BrownDustX.HarmonyPatches.Minigame_SlapSlapPop",
         "BrownDustX.HarmonyPatches.NoToCensorship",
         "BrownDustX.HarmonyPatches.SlapSlapPopNetworkBypass"
     };
-    const string OldGame = "2.40.15";
-    const string NewGame = "2.40.16";
-    const string LocalVersion = "2.40.16.1";
+    const string OldGame = "2.40.16";
+    const string NewGame = "2.41.12";
+    const string LocalVersion = "2.41.12.1";
     static string ConvertVersion(string value) {
         return value.Replace(OldGame + ".1", LocalVersion).Replace(OldGame, NewGame);
     }
@@ -160,7 +162,7 @@ static class Port {
     }
     static int Main(string[] args) {
         Console.OutputEncoding=new UTF8Encoding(false);
-        try { Run(args); return 0; } catch(Exception e) { Console.Error.WriteLine(e.GetType().Name + ": " + e.Message); return 1; }
+        try { Run(args); return 0; } catch(Exception e) { Console.Error.WriteLine(e.ToString()); return 1; }
     }
 
     static void AddDiagnostics(ModuleDefinition module, TypeDefinition main, TypeDefinition spine) {
@@ -190,7 +192,7 @@ static class Port {
         gen.Append(end);
         var start=main.Methods.Single(m=>m.Name=="Start");
         var startPoint=start.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="StartGetModsCoroutine");
-        Mark(start,startPoint,report,"Standalone PC 2.40.16: mod discovery started.");
+        Mark(start,startPoint,report,"Standalone PC 2.41.12: mod discovery started.");
         var startHandler=start.Body.ExceptionHandlers.Single(e=>e.HandlerType==ExceptionHandlerType.Catch);
         var ex=new VariableDefinition(startHandler.CatchType);
         start.Body.Variables.Add(ex);
@@ -202,7 +204,7 @@ static class Port {
         AddAfter(startGen,first,new [] {startGen.Create(OpCodes.Ldarg_0),startGen.Create(OpCodes.Call,getter),startGen.Create(OpCodes.Ldloc,ex),startGen.Create(OpCodes.Callvirt,logError)});
         var patch=spine.Methods.Single(m=>m.Name=="Patch");
         var patchPoint=patch.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="PatchAll");
-        Mark(patch,patchPoint,report,"Standalone PC 2.40.15: standing, special and dating Spine hooks installed.");
+        Mark(patch,patchPoint,report,"Standalone PC 2.41.12: standing, special and dating Spine hooks installed.");
         var patchGen=patch.Body.GetILProcessor();
         foreach(var handler in patch.Body.ExceptionHandlers.Where(e=>e.HandlerType==ExceptionHandlerType.Catch)) {
             if(handler.HandlerStart.OpCode!=OpCodes.Pop) throw new InvalidOperationException("Spine catch shape");
@@ -272,15 +274,29 @@ static class Port {
         r.AddSearchDirectory(Path.GetDirectoryName(args[1]));
         r.AddSearchDirectory(Path.GetDirectoryName(args[0]));
         r.AddSearchDirectory(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(args[1]),"..","..","BepInEx","core")));
+        r.AddSearchDirectory(args[3]); r.AddSearchDirectory(Path.GetDirectoryName(args[2]));
         var p=ModuleDefinition.ReadModule(args[0],new ReaderParameters{AssemblyResolver=r});
         var old=ModuleDefinition.ReadModule(args[1]);
         var current=ModuleDefinition.ReadModule(args[2]);
         var oldTypes=old.GetTypes().ToDictionary(t=>t.FullName);
         var newTypes=current.GetTypes().ToDictionary(t=>t.FullName);
         var oldMembers=oldTypes.Values.SelectMany(Members).ToLookup(m=>m.Name);
-        var typeMaps=File.ReadAllLines(args[3]).Where(x=>x.StartsWith("type\t")).Select(x=>x.Split('\t')).ToDictionary(x=>x[1],x=>x[4].Split('|').First().Split(';').First());
+        var typeMaps=new Dictionary<string,string>();
         var pTypes=p.GetTypes().Where(Active).ToArray();
         var pMethods=pTypes.SelectMany(t=>t.Methods).Where(m=>m.HasBody).ToArray();
+        var targets=p.GetTypeReferences().Concat(pTypes.SelectMany(t=>t.CustomAttributes.Concat(t.Methods.SelectMany(m=>m.CustomAttributes)))
+            .Where(a=>a.AttributeType.FullName=="HarmonyLib.HarmonyPatch")
+            .SelectMany(a=>a.ConstructorArguments).Select(a=>a.Value).OfType<TypeReference>());
+        foreach(var name in targets.Where(t=>Scope(t)=="Assembly-CSharp" && Obf(t.FullName)).Select(t=>t.FullName).Distinct()){
+            var src=oldTypes[name];
+            var features=Features(src);
+            var key=Base(src);
+            var best=newTypes.Values.Where(t=>Obf(t.FullName)&&Base(t)==key)
+                .Select(t=>new {t, score=Score(features,Features(t))}).OrderByDescending(x=>x.score).Take(2).ToArray();
+            Console.WriteLine("type "+name+" "+string.Join(" ",best.Select(x=>x.t.FullName+"="+x.score)));
+            if(best.Length==0 || best[0].score<0.75 || (best.Length>1 && best[0].score==best[1].score)) throw new Exception("Review "+name);
+            typeMaps.Add(name,best[0].t.FullName);
+        }
         var typeRewrites=new List<Tuple<TypeReference,TypeDefinition>>();
         foreach(var t in p.GetTypeReferences().Where(t=>Scope(t)=="Assembly-CSharp")) {
             string mapped;
@@ -341,8 +357,7 @@ static class Port {
         foreach(var change in memberRewrites) change.Item1.Name=change.Item2;
         foreach(var change in literalRewrites) change.Item1.Operand=change.Item2;
         var main=pTypes.Single(t=>t.FullName=="BrownDustX.BrownDustX");
-        var retired=main.Methods.Single(m=>m.Name=="PatchAll").Body.Instructions.SingleOrDefault(i=>i.Operand is MethodReference && ((MethodReference)i.Operand).DeclaringType.FullName=="BrownDustX.HarmonyPatches.NoToCensorship");
-        if (retired != null) {
+        foreach(var retired in main.Methods.Single(m=>m.Name=="PatchAll").Body.Instructions.Where(i=>i.OpCode==OpCodes.Call && OutOfScope.Contains(((MethodReference)i.Operand).DeclaringType.FullName))) {
             retired.OpCode=OpCodes.Nop;
             retired.Operand=null;
         }
