@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseAppHost>false</UseAppHost>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <CscToolPath>$(MSBuildProjectDirectory)\..\..\BD2PreviewInteractions\.build-tools\</CscToolPath>
+    <CscToolExe>csc.cmd</CscToolExe>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../EventBattlePlanner.cs" Link="EventBattlePlanner.cs" />
+    <Compile Include="../TaskCardLayout.cs" Link="TaskCardLayout.cs" />
+    <Compile Include="../DailyHelperLogic.cs" Link="DailyHelperLogic.cs" />
+  </ItemGroup>
+</Project>

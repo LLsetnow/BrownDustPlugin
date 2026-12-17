@@ -8,6 +8,8 @@ Brown Dust 2 的三个配套插件在此独立维护和发布。BD2ModManager �
 | [BD2PreviewInteractions](plugins/BD2PreviewInteractions/README.md) | 约会场景与互动 | `dating-v<版本>` |
 | [BD2CostumeSkins](plugins/BD2CostumeSkins/README.md) | 服装皮肤映射 | `skins-v<版本>` |
 
+[BD2DailyHelper](plugins/BD2DailyHelper/README.md) 是实验性源码候选，尚未发布，也未加入 ModManager 安装清单。
+
 ## 本地构建与发布
 
 BrownDustX 使用 `plugins/BrownDustX/scripts/package.ps1`，继续发布 `BrownDustX-<版本>.zip`，并把该 Release 标记为仓库的 Latest。约会和皮肤插件各自发布，通过 `--latest=false` 保留 BrownDustX 的 Latest 入口。
