@@ -14,13 +14,35 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.3")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.4")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
     private readonly Harmony harmony = new Harmony("local.bd2.costume-skins");
     private SkinSettings settings = new SkinSettings();
     private readonly HashSet<int> validDesigns = new HashSet<int>();
+    private Func<int, PrestigeSkinDBInfo> skinLookup = null!;
+    private readonly HashSet<int> nativeLogged = new HashSet<int>();
+    private bool lookupWarning;
+
+    private bool Owns(int target)
+    {
+        var skin = skinLookup(target);
+        if (skin == null || skin.CostumeDesignId != target) return false;
+        if (nativeLogged.Add(target)) Logger.LogInfo($"Owned skin {target:D6}: using native UI and design.");
+        return true;
+    }
+
+    private bool UseLocal(CostumeDBInfo db)
+    {
+        try { return settings.UseLocal(db.Id, db.DesignId, Owns); }
+        catch (Exception ex) {
+            if (!lookupWarning) Logger.LogWarning("Skin inventory unavailable, using native UI: " + ex.GetType().Name);
+            lookupWarning = true;
+            return false;
+        }
+    }
+
     private MethodInfo designLookup = null!;
     private static readonly FieldInfo SkinButton = AccessTools.Field(typeof(CostumeListLoopScrollItem), "_btnSkinCange");
     private static readonly FieldInfo CostumeData = typeof(CostumeListLoopScrollItem).GetFields(BindingFlags.NonPublic | BindingFlags.Instance)
@@ -43,7 +65,12 @@ public sealed class Plugin : BaseUnityPlugin
         instance = this;
         settingsPath = Path.Combine(Paths.PluginPath, "BD2CostumeSkins", "settings.json");
         try {
-            var candidates = typeof(CostumeDBInfo).Assembly.GetTypes()
+            var types = typeof(CostumeDBInfo).Assembly.GetTypes();
+            var lookup = types.SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+                .Single(m => m.ReturnType == typeof(PrestigeSkinDBInfo) && m.GetParameters().Length == 1
+                    && m.GetParameters()[0].ParameterType == typeof(int));
+            skinLookup = (Func<int, PrestigeSkinDBInfo>)Delegate.CreateDelegate(typeof(Func<int, PrestigeSkinDBInfo>), lookup);
+            var candidates = types
                 .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
                 .Where(m => m.ReturnType == typeof(CostumeDesignTable) && m.GetParameters().Length == 1).ToArray();
             var dbLookup = candidates.Single(m => m.GetParameters()[0].ParameterType == typeof(CostumeDBInfo));
@@ -62,7 +89,7 @@ public sealed class Plugin : BaseUnityPlugin
                 .Single(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(CutsceneViewerUI));
             harmony.Patch(viewer, transpiler: new HarmonyMethod(typeof(Plugin), nameof(ViewerTranspiler)));
             hooksReady = true;
-            Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model and skill viewer. Version 0.1.2");
+            Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model and skill viewer. Version " + Info.Metadata.Version);
         } catch (Exception ex) {
             harmony.UnpatchSelf(); settings = new SkinSettings();
             Logger.LogError("Skin plugin disabled; native character UI preserved: " + ex);
@@ -84,7 +111,7 @@ public sealed class Plugin : BaseUnityPlugin
     private static void DesignIdPostfix(CostumeDBInfo __instance, ref int __result)
     {
         var plugin = instance;
-        if (plugin == null) return;
+        if (plugin == null || !plugin.UseLocal(__instance)) return;
         var chosen = plugin.settings.Resolve(__instance.Id, __result);
         if (chosen == __result) return;
         try { if (plugin.DesignExists(chosen)) __result = chosen; }
@@ -95,7 +122,7 @@ public sealed class Plugin : BaseUnityPlugin
     {
         var plugin = instance;
         var db = CostumeData.GetValue(__instance) as CostumeDBInfo;
-        if (plugin == null || db == null || !plugin.settings.HasSource(db.Id)) return;
+        if (plugin == null || db == null || !plugin.UseLocal(db)) return;
         var button = SkinButton.GetValue(__instance) as GameObject;
         if (button != null) button.SetActive(__0);
     }
@@ -104,13 +131,13 @@ public sealed class Plugin : BaseUnityPlugin
     {
         var plugin = instance;
         var db = CostumeData.GetValue(__instance) as CostumeDBInfo;
-        if (plugin == null || db == null || !plugin.settings.HasSource(db.Id)) return true;
+        if (plugin == null || db == null || !plugin.UseLocal(db)) return true;
         var button = SkinButton.GetValue(__instance) as GameObject;
         if (button == null || __0 == null || (__0 != button && !__0.transform.IsChildOf(button.transform))) return true;
         try {
             // Reload before writing, so edits saved by ModManager cannot be overwritten by an old snapshot.
             plugin.Reload();
-            if (!plugin.settings.HasSource(db.Id)) return false;
+            if (!plugin.UseLocal(db)) return true;
             var nativeDesign = db.DesignId != 0 ? db.DesignId : db.Id;
             var next = plugin.settings.Next(db.Id, plugin.settings.Resolve(db.Id, nativeDesign));
             if (!plugin.DesignExists(int.Parse(next))) throw new InvalidOperationException("游戏中找不到目标皮肤资源，请更新游戏或检查映射");
@@ -122,14 +149,25 @@ public sealed class Plugin : BaseUnityPlugin
         return false; // Local selection never invokes the native skin-set request.
     }
 
+    private static int ViewerId(CostumeDBInfo db) =>
+        instance?.UseLocal(db) == true ? db.CostumeDesignId : db.Id;
+
+    private static int ViewerDesign(CostumeDBInfo db) =>
+        instance?.UseLocal(db) == true ? db.CostumeDesignId : db.DesignId;
+
     internal static IEnumerable<CodeInstruction> ViewerTranspiler(IEnumerable<CodeInstruction> instructions)
     {
         var id = AccessTools.Method(typeof(CostumeDBInfo), "get_Id");
         var design = AccessTools.Method(typeof(CostumeDBInfo), "get_DesignId");
-        var appearance = AccessTools.Method(typeof(CostumeDBInfo), "get_CostumeDesignId");
+        var viewerId = AccessTools.Method(typeof(Plugin), nameof(ViewerId));
+        var viewerDesign = AccessTools.Method(typeof(Plugin), nameof(ViewerDesign));
         var count = 0;
         foreach (var code in instructions) {
-            if (code.Calls(id) || code.Calls(design)) { code.operand = appearance; count++; }
+            if (code.Calls(id) || code.Calls(design)) {
+                code.operand = code.Calls(id) ? viewerId : viewerDesign;
+                code.opcode = OpCodes.Call;
+                count++;
+            }
             yield return code;
         }
         if (count != 2) throw new InvalidOperationException("Skill viewer code changed; skin hook is incompatible");
