@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -14,7 +15,7 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.1.4")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
@@ -59,6 +60,17 @@ public sealed class Plugin : BaseUnityPlugin
     private float noticeUntil;
     private string notice = "";
     private bool hooksReady;
+    private bool lobbyAnimationHooksReady;
+    private Type? lobbyTabEnum;
+    private MethodInfo? lobbyListLookup;
+    private FieldInfo? lobbyItemDataField;
+    private FieldInfo? lobbyObjCodeField;
+    private int lobbyObjCostumeCode;
+    private FieldInfo? lobbySlotTypeField;
+    private int lobbySlotMovieCode;
+    private FieldInfo? lobbyDesignIdField;
+    private readonly HashSet<string> lobbyAnimationLogged = new HashSet<string>();
+    private readonly HashSet<string> lobbyAnimationSkipped = new HashSet<string>();
 
     private void Awake()
     {
@@ -90,9 +102,108 @@ public sealed class Plugin : BaseUnityPlugin
             harmony.Patch(viewer, transpiler: new HarmonyMethod(typeof(Plugin), nameof(ViewerTranspiler)));
             hooksReady = true;
             Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model and skill viewer. Version " + Info.Metadata.Version);
+            TryInstallLobbyAnimationHooks();
         } catch (Exception ex) {
             harmony.UnpatchSelf(); settings = new SkinSettings();
             Logger.LogError("Skin plugin disabled; native character UI preserved: " + ex);
+        }
+    }
+
+    // LobbySettingUI builds its "CostumeMovie" (skill cutscene) list from the
+    // costume's base CostumeDesignTable via CostumeDBInfo.Id, not via the
+    // CostumeDesignId getter that the rest of this plugin patches. Remap those
+    // list entries to the selected target design so the existing preview and
+    // the saved lobby slot both resolve the premium animation.
+    private void TryInstallLobbyAnimationHooks()
+    {
+        try {
+            lobbyTabEnum = typeof(LobbySettingUI).GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic)
+                .Single(t => t.IsEnum && Enum.GetNames(t).Contains("CostumeMovie"));
+            lobbyListLookup = typeof(LobbySettingUI).GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .Single(m => {
+                    var ps = m.GetParameters();
+                    return ps.Length == 1 && ps[0].ParameterType == lobbyTabEnum
+                        && m.ReturnType.IsGenericType && m.ReturnType.GetGenericTypeDefinition() == typeof(List<>);
+                });
+            var rowType = lobbyListLookup.ReturnType.GetGenericArguments()[0];
+            lobbyItemDataField = rowType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+                .Single(f => !f.FieldType.IsValueType && f.FieldType != typeof(string));
+            var dataType = lobbyItemDataField.FieldType;
+            var dataFields = dataType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            lobbyObjCodeField = dataFields.Single(f => f.FieldType.IsEnum && Enum.GetNames(f.FieldType).Contains("Costume") && Enum.GetNames(f.FieldType).Contains("LobbyDeco"));
+            lobbyObjCostumeCode = Convert.ToInt32(Enum.Parse(lobbyObjCodeField.FieldType, "Costume"));
+            lobbySlotTypeField = dataFields.Single(f => f.FieldType.IsEnum && Enum.GetNames(f.FieldType).Contains("Movie") && Enum.GetNames(f.FieldType).Contains("Illust"));
+            lobbySlotMovieCode = Convert.ToInt32(Enum.Parse(lobbySlotTypeField.FieldType, "Movie"));
+            // Field names are obfuscated and changed in game 2.41.13. Keep the
+            // previous spelling as a harmless fallback for the 2.40 builds.
+            lobbyDesignIdField = dataFields.FirstOrDefault(f => f.Name == "ὤὧὧὡὧὡὬὤὪὮὬ")
+                ?? dataFields.FirstOrDefault(f => f.Name == "ὯὬὪὡὩὠὦὥὧὦὮ")
+                ?? throw new MissingFieldException("LobbySettingUI design id field");
+
+            var init = AccessTools.Method(typeof(LobbySettingUI), "Init");
+            if (init == null) throw new MissingMethodException("LobbySettingUI.Init");
+            harmony.Patch(init, postfix: new HarmonyMethod(typeof(Plugin), nameof(LobbyAnimationPostfix)));
+            // This private builder is called by Init before the tab caches are
+            // populated. Patching both is harmless: the remap is idempotent.
+            foreach (var buildName in new[] { "ὬὦὣὪὫὧὯὢὭὥὨ", "ὤὦὫὣὠὢὢὪὢὦὪ" }) {
+                var build = AccessTools.Method(typeof(LobbySettingUI), buildName);
+                if (build != null) harmony.Patch(build, postfix: new HarmonyMethod(typeof(Plugin), nameof(LobbyAnimationPostfix)));
+            }
+            lobbyAnimationHooksReady = true;
+            Logger.LogInfo("Lobby skill animation hook ready: costume skill cutscenes follow the selected mapping.");
+        } catch (Exception ex) {
+            lobbyAnimationHooksReady = false;
+            Logger.LogWarning("Lobby skill animation hook unavailable: " + ex.GetBaseException().Message);
+        }
+    }
+
+    private static void LobbyAnimationPostfix(LobbySettingUI __instance)
+    {
+        instance?.MapLobbySkillAnimations(__instance);
+    }
+
+    private void MapLobbySkillAnimations(LobbySettingUI ui)
+    {
+        if (!lobbyAnimationHooksReady || lobbyTabEnum == null || lobbyListLookup == null
+            || lobbyItemDataField == null || lobbyObjCodeField == null || lobbySlotTypeField == null
+            || lobbyDesignIdField == null) return;
+        try {
+            var list = lobbyListLookup.Invoke(ui, new object[] { Enum.Parse(lobbyTabEnum, "CostumeMovie") }) as IList;
+            if (list == null) return;
+            // Record what the native list already contains before changing it.
+            // An owned target skin has its own native row already; remapping a
+            // source row to that same design would create two identical icons.
+            var existingDesigns = new HashSet<int>();
+            foreach (var row in list) {
+                if (row == null) continue;
+                var data = lobbyItemDataField.GetValue(row);
+                if (data == null) continue;
+                if (!Equals(lobbyObjCodeField.GetValue(data), Enum.ToObject(lobbyObjCodeField.FieldType, lobbyObjCostumeCode))) continue;
+                if (!Equals(lobbySlotTypeField.GetValue(data), Enum.ToObject(lobbySlotTypeField.FieldType, lobbySlotMovieCode))) continue;
+                existingDesigns.Add((int)lobbyDesignIdField.GetValue(data)!);
+            }
+            foreach (var row in list) {
+                if (row == null) continue;
+                var data = lobbyItemDataField.GetValue(row);
+                if (data == null) continue;
+                if (!Equals(lobbyObjCodeField.GetValue(data), Enum.ToObject(lobbyObjCodeField.FieldType, lobbyObjCostumeCode))) continue;
+                if (!Equals(lobbySlotTypeField.GetValue(data), Enum.ToObject(lobbySlotTypeField.FieldType, lobbySlotMovieCode))) continue;
+                var source = (int)lobbyDesignIdField.GetValue(data)!;
+                var targetText = settings.ResolveLobbyAnimationTarget(source, Owns);
+                if (string.IsNullOrEmpty(targetText) || !int.TryParse(targetText, out var target) || target == source) continue;
+                if (!DesignExists(target)) continue;
+                if (existingDesigns.Contains(target)) {
+                    if (lobbyAnimationSkipped.Add(source.ToString("D6") + "->" + target.ToString("D6")))
+                        Logger.LogInfo($"Lobby skill animation {source:D6} -> {target:D6} skipped: target already in the native list");
+                    continue;
+                }
+                lobbyDesignIdField.SetValue(data, target);
+                existingDesigns.Add(target);
+                if (lobbyAnimationLogged.Add(source.ToString("D6") + "->" + target.ToString("D6")))
+                    Logger.LogInfo($"Lobby skill animation {source:D6} -> {target:D6}");
+            }
+        } catch (Exception ex) {
+            Logger.LogWarning("Lobby skill animation map skipped: " + ex.GetBaseException().Message);
         }
     }
 
