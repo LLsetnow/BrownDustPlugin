@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BD2PreviewInteractions;
 
-[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.7")]
+[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.8")]
 [BepInDependency("lynesth.bd2.browndustx", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -87,9 +87,11 @@ public sealed class Plugin : BaseUnityPlugin
 
     private static void InstallNativeUnlockHook(Harmony patches)
     {
-        var owner = typeof(SpineInteractionUI).Assembly.GetType("ὣὥὯὤὡὤὨὠὢὨὢ", true)!;
+        var assembly = typeof(SpineInteractionUI).Assembly;
+        var current = assembly.GetType("ὪὮὨὤὤὢὯὤὩὡὨ");
+        var owner = current ?? assembly.GetType("ὣὥὯὤὡὤὨὠὢὨὢ", true)!;
         var output = typeof(int).MakeByRefType();
-        var check = RequireMethod(owner, "ὢὧὭὠὬὨὧὫὦὨὦ", typeof(Proto.Design.common.LobbySettingItemTable), output, output);
+        var check = RequireMethod(owner, current != null ? "ὪὠὩὭὫὤὥὩὠὡὢ" : "ὢὧὭὠὬὨὧὫὦὨὦ", typeof(Proto.Design.common.LobbySettingItemTable), output, output);
         if (!check.IsStatic || check.ReturnType != typeof(bool) ||
             !check.GetParameters()[1].IsOut || !check.GetParameters()[2].IsOut)
             throw new MissingMethodException("Native dating episode check");
@@ -117,7 +119,7 @@ public sealed class Plugin : BaseUnityPlugin
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         // Game builds use different obfuscated names for the point reward helper.
         MethodInfo? claimReward = null;
-        foreach (var name in new[] { "ὭὧὩὡὤὢὩὪὯὭὭ", "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
+        foreach (var name in new[] { "ὫὩὯὭὤὬὬὢὦὥὡ", "ὭὧὩὡὤὢὩὪὯὭὭ", "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
         {
             claimReward = controller.GetMethod(name, flags, null, parameters, null);
             if (claimReward != null) break;
