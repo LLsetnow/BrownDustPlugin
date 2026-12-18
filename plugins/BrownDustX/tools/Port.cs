@@ -58,9 +58,9 @@ static class Port {
         "BrownDustX.HarmonyPatches.NoToCensorship",
         "BrownDustX.HarmonyPatches.SlapSlapPopNetworkBypass"
     };
-    const string OldGame = "2.40.16";
-    const string NewGame = "2.41.12";
-    const string LocalVersion = "2.41.12.1";
+    const string OldGame = "2.41.12";
+    const string NewGame = "2.41.13";
+    const string LocalVersion = "2.41.13.1";
     static string ConvertVersion(string value) {
         return value.Replace(OldGame + ".1", LocalVersion).Replace(OldGame, NewGame);
     }
@@ -192,7 +192,7 @@ static class Port {
         gen.Append(end);
         var start=main.Methods.Single(m=>m.Name=="Start");
         var startPoint=start.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="StartGetModsCoroutine");
-        Mark(start,startPoint,report,"Standalone PC 2.41.12: mod discovery started.");
+        Mark(start,startPoint,report,"Standalone PC 2.41.13: mod discovery started.");
         var startHandler=start.Body.ExceptionHandlers.Single(e=>e.HandlerType==ExceptionHandlerType.Catch);
         var ex=new VariableDefinition(startHandler.CatchType);
         start.Body.Variables.Add(ex);
@@ -204,7 +204,7 @@ static class Port {
         AddAfter(startGen,first,new [] {startGen.Create(OpCodes.Ldarg_0),startGen.Create(OpCodes.Call,getter),startGen.Create(OpCodes.Ldloc,ex),startGen.Create(OpCodes.Callvirt,logError)});
         var patch=spine.Methods.Single(m=>m.Name=="Patch");
         var patchPoint=patch.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="PatchAll");
-        Mark(patch,patchPoint,report,"Standalone PC 2.41.12: standing, special and dating Spine hooks installed.");
+        Mark(patch,patchPoint,report,"Standalone PC 2.41.13: standing, special and dating Spine hooks installed.");
         var patchGen=patch.Body.GetILProcessor();
         foreach(var handler in patch.Body.ExceptionHandlers.Where(e=>e.HandlerType==ExceptionHandlerType.Catch)) {
             if(handler.HandlerStart.OpCode!=OpCodes.Pop) throw new InvalidOperationException("Spine catch shape");

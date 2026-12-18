@@ -13,6 +13,10 @@
 
 ---
 
+## 2.41.13 本地复跑
+
+使用下节的命令模板，旧程序集取 game-2.41.12，输入插件和新程序集取 game-2.41.13（替换前备份，插件 2.41.12.1）。使用当前 Port.cs 和 update-pe-24113.py，审计脚本路径沿用下节。输出版本应为 2.41.13.1，映射记录见 [port-map-2.41.13.txt](port-map-2.41.13.txt)。回退只恢复替换前的 DLL 和 version.txt，旧插件需配套旧客户端。
+
 ## 本地复跑 2.40.16 → 2.41.12（BrownDustX 2.41.12.1）
 
 以下命令在 PowerShell 7 的 BrownDustPlugin 仓库根目录执行。使用本次适配的 `tools/Port.cs` 和 `tools/update-pe-24112.py`，先确认本地有这两个版本的工具。后文的旧版本示例仅供追溯。约会插件另见[本地更新步骤](../../BD2PreviewInteractions/README.md#本地更新与验证)。

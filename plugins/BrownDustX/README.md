@@ -2,7 +2,7 @@
 
 Brown Dust 2（棕色尘埃 2）PC 客户端的 BepInEx 模组加载插件分发与版本适配仓库。
 
-- 本地适配版本：`2.41.12.1`（对应官方独立 PC 客户端 `BrownDust2_10000002` / 游戏版本 `2.41.12`）
+- 本地适配版本：`2.41.13.1`（对应官方独立 PC 客户端 `BrownDust2_10000002` / 游戏版本 `2.41.13`）
 - 配套管理工具：[BD2ModManager](https://github.com/LLsetnow/BD2ModManager)
 - 相关工具总览：[neowiz](https://github.com/LLsetnow/neowiz)
 
@@ -51,7 +51,7 @@ powershell -ExecutionPolicy Bypass -File plugins/BrownDustX/scripts/package.ps1
 
 脚本会读取 `plugins/BrownDustX/BepInEx/plugins/BrownDustX/version.txt`，并在 `plugins/BrownDustX/dist/` 下生成 `BrownDustX-<version>.zip`（使用正斜杠路径并包含显式 `BepInEx/plugins/BrownDustX/resources/` 目录项，兼容 BD2ModManager 自动校验与安装；统一归档发版时可同步至仓库根目录 `dist/`）。
 
-本地迁移、安装和回退请先看[维护指南](docs/game-update-guide.md)开头的 2.41.12 复跑步骤。当前本地版不含大厅装饰上限和 SlapSlapPop 补丁。
+本地迁移、安装和回退请先看[维护指南](docs/game-update-guide.md)开头的 2.41.13 复跑步骤。当前本地版不含大厅装饰上限和 SlapSlapPop 补丁。
 
 每次游戏版本更新后的完整流程——包含基线备份、类型映射与 `Port.cs` 迁移、旧 `Assembly-CSharp.dll` 丢失时的应急基线还原、Windows PE `FileVersion` 同步、实测日志核验、`2.40.15` / `2.40.16` 适配记录与 GitHub Release 发布步骤——见 [游戏版本更新后的 BrownDustX 维护与发布指南](docs/game-update-guide.md)。
 
