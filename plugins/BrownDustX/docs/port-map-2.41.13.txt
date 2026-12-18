@@ -1,0 +1,35 @@
+type ὦὤὡὣὡὨὮὭὡὠὭ ὬὥὠὢὮὪὥὬὥὥὪ=1 ὧὣὫὬὡὠὥὪὡὦὫ=0.631578947368421
+type ὯὩὨὥὠὥὪὪὨὧὥ ὧὢὥὮὢὯὦὮὨὧὫ=1 ὫὨὨὣὠὥὢὠὪὮὣ=0.393103448275862
+type gamfs.Thread.TimerManager/ὢὫὩὮὯὭὨὢὭὯὣ gamfs.Thread.TimerManager/ὢὡὠὬὦὮὢὡὬὮὤ=1 gamfs.Thread.TimerManager/ὩὢὧὣὨὥὩὦὩὢὫ=0.105263157894737
+type ὥὪὡὪὦὧὫὤὯὥὯ ὩὫὣὠὫὩὡὢὯὢὨ=1 ὪὬὮὤὢὯὩὥὡὥὭ=0.555555555555556
+type ὧὤὠὪὡὯὦὤὠὢὪ ὪὯὥὤὭὧὭὢὦὭὥ=1 ὠὡὥὠὨὩὥὩὫὭὩ=0.205128205128205
+type ὤὪὭὮὢὩὩὢὤὢὪ ὩὠὪὧὦὤὣὯὩὨὠ=1 ὪὣὦὡὨὫὣὦὡὩὥ=0.2
+type ὬὫὥὨὪὣὩὥὫὨὬ ὤὤὭὭὭὦὯὩὢὤὡ=1
+type ὣὡὮὢὢὠὮὫὬὢὫ ὥὬὬὣὦὩὡὤὨὢὠ=1 ὮὩὠὫὧὯὠὩὢὫὪ=0.397260273972603
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὯὩὨὥὠὥὪὪὨὧὥ::ὩὦὡὥὯὨὣὡὯὩὣ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὩὨὬὮὠὪὢὫὡὫὩ(System.String,System.Action`1<UnityEngine.GameObject>)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὯὩὨὥὠὥὪὪὨὧὥ::ὭὡὡὣὠὪὦὫὦὨὫ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὡὣὦὭὣὤὪὫὩὡὦ(System.String,System.Action`1<UnityEngine.GameObject>)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὯὩὨὥὠὥὪὪὨὧὥ::ὬὦὫὩὪὦὣὧὠὣὩ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὧὬὫὦὧὦὫὠὧὭὦ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)
+member	ὦὤὡὣὡὨὮὭὡὠὭ InventoryManageUI::ὫὠὥὠὦὬὠὮὪὠὫ	ὬὥὠὢὮὪὥὬὥὥὪ InventoryManageUI::ὣὥὢὠὮὯὢὩὭὩὤ	GearExport::ShowButtonInEquipmentScreenOnly
+member	System.String ὯὩὨὥὠὥὪὪὨὧὥ::ὧὡὥὬὫὥὬὨὩὮὧ(System.String)	System.String ὧὢὥὮὢὯὦὮὨὧὫ::ὨὠὨὬὮὫὤὬὬὯὨ(System.String)	SpecialContent::GetJaydensFools
+member	SpineInteractionActionController SpineInteractionHintController::ὩὮὠὣὮὢὥὬὢὭὭ	SpineInteractionActionController SpineInteractionHintController::ὬὣὣὨὬὮὤὨὫὢὧ	FatedGuestHintsAlways::SupplyHintForCompletedGuest
+member	System.Boolean SpineInteractionHintController::ὩὧὪὮὩὣὢὣὫὩὩ(System.Int32,System.Int32,System.Int32)	System.Boolean SpineInteractionHintController::ὤὡὪὭὤὬὯὮὨὦὫ(System.Int32,System.Int32,System.Int32)	FatedGuestHintsAlways::SupplyHintForCompletedGuest
+member	Proto.Net.CharDBInfo CharListLoopScrollItem::ὡὫὢὬὪὮὥὬὣὡὩ	Proto.Net.CharDBInfo CharListLoopScrollItem::ὨὨὩὯὣὧὩὪὥὧὫ	FiendHunterCharOrdering::FixNumbering
+member	System.Boolean MenuUI::ὫὩὤὬὧὬὦὢὢὦὧ	System.Boolean MenuUI::ὪὭὯὪὡὭὢὤὨὭὥ	LobbySubtitles::BetterVoiceLinesSubtitlesThickness
+member	System.Void ὧὤὠὪὡὯὦὤὠὢὪ::ὢὩὡὬὭὥὨὩὤὯὣ(ὤὪὭὮὢὩὩὢὤὢὪ,System.String)	System.Void ὪὯὥὤὭὧὭὢὦὭὥ::ὧὧὯὤὬὨὢὠὯὤὣ(ὩὠὪὧὦὤὣὯὩὨὠ,System.String)	OriginalGameBugFixes::ResetAllLocalSpineInteractions
+member	UnityEngine.GameObject LoadingUI::ὤὯὪὢὡὥὠὯὩὨὤ	UnityEngine.GameObject LoadingUI::ὡὤὤὭὡὫὧὭὭὮὭ	SkillCutsceneTweaks::FindLoadingImage
+member	T ὬὫὥὨὪὣὩὥὫὨὬ::ὨὤὥὠὣὯὮὬὡὧὬ()	T ὤὤὭὭὭὦὯὩὢὤὡ::ὤὦὣὨὯὢὢὫὠὠὦ()	SkillCutsceneTweaks::RefreshShowBgIllust
+member	System.String StoryMenuInfoBgIllustViewer::ὪὧὩὤὭὯὢὧὠὬὠ	System.String StoryMenuInfoBgIllustViewer::ὣὧὤὦὠὣὩὪὪὡὢ	SkillCutsceneTweaks::RefreshShowBgIllust
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὯὩὨὥὠὥὪὪὨὧὥ::ὬὦὫὩὪὦὣὧὠὣὩ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὧὬὫὦὧὦὫὠὧὭὦ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass10_0::<GetDatingIllustSpinePrefab>b__1
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὯὩὨὥὠὥὪὪὨὧὥ::ὩὦὡὥὯὨὣὡὯὩὣ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὩὨὬὮὠὪὢὫὡὫὩ(System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass8_0::<GetIllustSpinePrefab>b__1
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὯὩὨὥὠὥὪὪὨὧὥ::ὭὡὡὣὠὪὦὫὦὨὫ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὡὣὦὭὣὤὪὫὩὡὦ(System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass9_0::<GetSpecialIllustSpinePrefab>b__1
+Harmony	InventoryManageUI::ὭὡὢὩὨὭὨὭὪὩὪ	InventoryManageUI::ὯὦὣὩὦὭὢὣὢὧὯ
+Harmony	ὣὡὮὢὢὠὮὫὬὢὫ::ὤὫὥὤὤὦὬὣὭὠὣ	ὥὬὬὣὦὩὡὤὨὢὠ::ὣὡὦὢὭὬὭὩὮὡὬ
+Harmony	SpineInteractionHintController::ὤὭὨὥὭὣὦὯὣὥὧ	SpineInteractionHintController::ὩὠὡὦὤὠὫὨὠὥὣ
+Harmony	SpineInteractionHintController::ὥὯὧὡὫὮὣὧὪὢὧ	SpineInteractionHintController::ὫὤὧὣὦὮὩὠὪὥὡ
+Harmony	SpineInteractionHintController::ὣὤὯὥὯὩὡὨὥὢὮ	SpineInteractionHintController::ὬὭὮὢὨὢὠὡὡὯὤ
+Harmony	MenuUI::ὭὨὮὢὡὥὡὧὠὦὥ	MenuUI::ὧὦὫὨὧὭὧὣὦὢὠ
+Harmony	LobbySettingPreviewUI::ὯὧὢὯὧὫὡὮὠὣὣ	LobbySettingPreviewUI::ὪὨὧὤὣὦὡὠὮὬὭ
+Harmony	LobbySettingUI::ὯὧὢὯὧὫὡὮὠὣὣ	LobbySettingUI::ὪὨὧὤὣὦὡὠὮὬὭ
+Harmony	LoadingUI::ὮὦὣὧὩὮὧὭὣὣὬ	LoadingUI::ὩὧὣὠὡὣὠὦὨὣὩ
+field use	System.Boolean MenuUI::ὫὩὤὬὧὬὦὢὢὦὧ	System.Boolean MenuUI::ὪὭὯὪὡὭὢὤὨὭὥ	36,3,3
+wrote 7 type refs, 13 member names, 12 literals
