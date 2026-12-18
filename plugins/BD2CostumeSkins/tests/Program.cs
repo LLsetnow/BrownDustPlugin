@@ -12,7 +12,11 @@ SkinSettings SampleSettings() => new SkinSettings
 };
 
 var defaults = SkinSettings.Defaults();
-Check(defaults.Enabled && defaults.Mappings.Count == 20, "Bundled settings should enable all 20 mappings");
+Check(defaults.Enabled && defaults.Mappings.Count == 21, "Bundled settings should enable all 21 mappings");
+Check(defaults.ResolveLobbyAnimationTarget(1207) == "001297", "Mapped lobby skill animation should use target design");
+Check(defaults.ResolveLobbyAnimationTarget(4001) == "004091", "Darian's new mapping should provide its lobby skill animation");
+Check(defaults.ResolveLobbyAnimationTarget(1207) == "001297" && defaults.SelectedSkins["001107"] == "001107",
+    "Lobby animation switch should be independent from the Skin-button selection");
 Check(defaults.Resolve(1002, 1002) == 1002 && defaults.Next(1002, 1002) == "001092", "Sword Queen should offer Crimson Lotus");
 defaults.SelectedSkins["001002"] = "001092";
 Check(defaults.Resolve(1002, 1002) == 1092 && defaults.Next(1002, 1092) == "001002", "Crimson Lotus should cycle back to Sword Queen");
@@ -44,6 +48,20 @@ Check(settings.Resolve(1207, 1298) == 1298, "Master switch must preserve a nativ
 Check(settings.Mappings[0].Enabled && settings.SelectedSkins["001207"] == "001297", "Master switch cannot discard per-costume settings");
 settings.Enabled = true;
 Check(settings.Resolve(1207, 1207) == 1297, "Re-enabling must restore the selected skin");
+Check(settings.ResolveLobbyAnimationTarget(1207) == "001297", "Animation mapping is enabled by default");
+settings.SelectedSkins["001207"] = "001207";
+Check(settings.Resolve(1207, 1207) == 1207, "Skin selection can return to the original appearance");
+Check(settings.ResolveLobbyAnimationTarget(1207) == "001297", "Animation mapping remains independent from skin selection");
+settings.Mappings[0].AnimationEnabled = false;
+Check(settings.ResolveLobbyAnimationTarget(1207) == null, "Per-mapping animation switch must disable the animation mapping");
+Check(settings.Resolve(1207, 1207) == 1207, "Disabling animation must not alter skin selection behavior");
+settings.SelectedSkins["001207"] = "001297";
+Check(settings.Resolve(1207, 1207) == 1297, "Skin mapping remains active while animation switch is off");
+settings.Mappings[0].AnimationEnabled = true;
+Check(settings.ResolveLobbyAnimationTarget(1207) == "001297", "Re-enabling animation mapping must restore it");
+settings.Enabled = false;
+Check(settings.ResolveLobbyAnimationTarget(1207) == null, "Master switch must disable lobby animation mapping too");
+settings.Enabled = true;
 Check(settings.Next(1207, 1297) == "001207", "Second click should restore base");
 Check(settings.Resolve(202, 299) == 299, "Unmapped costumes must preserve native appearance");
 settings.Mappings[0].Enabled = false;

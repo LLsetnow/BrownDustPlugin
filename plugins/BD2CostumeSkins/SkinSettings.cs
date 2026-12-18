@@ -12,6 +12,11 @@ public sealed class SkinMapping
     public string TargetId { get; set; } = "";
     public string Label { get; set; } = "";
     public bool Enabled { get; set; } = true;
+    // Optional in hand-written and older configs; missing means the mapped lobby
+    // skill cutscene is enabled. This switch is independent from the Skin-button
+    // selection, so a user can keep a costume's own look and still borrow its
+    // target's lobby skill cutscene.
+    public bool AnimationEnabled { get; set; } = true;
 }
 
 public sealed class SkinSettings
@@ -79,6 +84,17 @@ public sealed class SkinSettings
         if (selected == key) return source;
         return Mappings.Any(row => row.Enabled && row.SourceId == key && row.TargetId == selected)
             ? int.Parse(selected) : source;
+    }
+
+    // Lobby skill animations are selected by costume design id, not by the
+    // CostumeDBInfo that the Skin button uses. They therefore use their own
+    // per-mapping switch, gated by the master switch and the mapping switch.
+    public string? ResolveLobbyAnimationTarget(int sourceDesign)
+    {
+        if (!Enabled) return null;
+        var key = sourceDesign.ToString("D6");
+        var row = Mappings.FirstOrDefault(m => m.SourceId == key && m.Enabled && m.AnimationEnabled);
+        return row?.TargetId;
     }
 
     public string Next(int source, int currentDesign)

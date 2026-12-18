@@ -121,6 +121,12 @@
       "targetId": "001092",
       "label": "红莲",
       "enabled": true
+    },
+    {
+      "sourceId": "004001",
+      "targetId": "004091",
+      "label": "启蒙信使",
+      "enabled": true
     }
   ],
   "selectedSkins": {
