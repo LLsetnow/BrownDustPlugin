@@ -1,0 +1,15 @@
+{
+  "id": "dating",
+  "route": "interactions",
+  "icon": "Heart",
+  "color": "#883957",
+  "author": "LLsetnow",
+  "install": "install_local_interactions",
+  "uninstall": "uninstall_local_interactions",
+  "confirmation": "removeDatingInteractions",
+  "description": "modLoaderTab.descriptions.datingInteractions",
+  "label": "sidebar.tabs.interactions",
+  "namespace": "interactionsTab",
+  "sidebar": true,
+  "pageVersion": "1.0.0"
+}
