@@ -15,7 +15,7 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.0")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.1")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
@@ -70,6 +70,7 @@ public sealed class Plugin : BaseUnityPlugin
     private int lobbySlotMovieCode;
     private FieldInfo? lobbyDesignIdField;
     private readonly HashSet<string> lobbyAnimationLogged = new HashSet<string>();
+    private readonly HashSet<string> lobbyAnimationSkipped = new HashSet<string>();
 
     private void Awake()
     {
@@ -169,6 +170,18 @@ public sealed class Plugin : BaseUnityPlugin
         try {
             var list = lobbyListLookup.Invoke(ui, new object[] { Enum.Parse(lobbyTabEnum, "CostumeMovie") }) as IList;
             if (list == null) return;
+            // Record what the native list already contains before changing it.
+            // An owned target skin has its own native row already; remapping a
+            // source row to that same design would create two identical icons.
+            var existingDesigns = new HashSet<int>();
+            foreach (var row in list) {
+                if (row == null) continue;
+                var data = lobbyItemDataField.GetValue(row);
+                if (data == null) continue;
+                if (!Equals(lobbyObjCodeField.GetValue(data), Enum.ToObject(lobbyObjCodeField.FieldType, lobbyObjCostumeCode))) continue;
+                if (!Equals(lobbySlotTypeField.GetValue(data), Enum.ToObject(lobbySlotTypeField.FieldType, lobbySlotMovieCode))) continue;
+                existingDesigns.Add((int)lobbyDesignIdField.GetValue(data)!);
+            }
             foreach (var row in list) {
                 if (row == null) continue;
                 var data = lobbyItemDataField.GetValue(row);
@@ -176,10 +189,16 @@ public sealed class Plugin : BaseUnityPlugin
                 if (!Equals(lobbyObjCodeField.GetValue(data), Enum.ToObject(lobbyObjCodeField.FieldType, lobbyObjCostumeCode))) continue;
                 if (!Equals(lobbySlotTypeField.GetValue(data), Enum.ToObject(lobbySlotTypeField.FieldType, lobbySlotMovieCode))) continue;
                 var source = (int)lobbyDesignIdField.GetValue(data)!;
-                var targetText = settings.ResolveLobbyAnimationTarget(source);
+                var targetText = settings.ResolveLobbyAnimationTarget(source, Owns);
                 if (string.IsNullOrEmpty(targetText) || !int.TryParse(targetText, out var target) || target == source) continue;
                 if (!DesignExists(target)) continue;
+                if (existingDesigns.Contains(target)) {
+                    if (lobbyAnimationSkipped.Add(source.ToString("D6") + "->" + target.ToString("D6")))
+                        Logger.LogInfo($"Lobby skill animation {source:D6} -> {target:D6} skipped: target already in the native list");
+                    continue;
+                }
                 lobbyDesignIdField.SetValue(data, target);
+                existingDesigns.Add(target);
                 if (lobbyAnimationLogged.Add(source.ToString("D6") + "->" + target.ToString("D6")))
                     Logger.LogInfo($"Lobby skill animation {source:D6} -> {target:D6}");
             }

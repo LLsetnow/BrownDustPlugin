@@ -15,6 +15,12 @@ var defaults = SkinSettings.Defaults();
 Check(defaults.Enabled && defaults.Mappings.Count == 21, "Bundled settings should enable all 21 mappings");
 Check(defaults.ResolveLobbyAnimationTarget(1207) == "001297", "Mapped lobby skill animation should use target design");
 Check(defaults.ResolveLobbyAnimationTarget(4001) == "004091", "Darian's new mapping should provide its lobby skill animation");
+Check(defaults.ResolveLobbyAnimationTarget(3802, id => id == 3892) == null,
+    "Owned target must not remap a source row and create a duplicate lobby entry");
+Check(defaults.ResolveLobbyAnimationTarget(3802, _ => false) == "003892",
+    "Unowned target should keep its lobby animation mapping");
+Check(defaults.Mappings.All(m => defaults.ResolveLobbyAnimationTarget(int.Parse(m.SourceId), id => id == int.Parse(m.TargetId)) == null),
+    "Every bundled mapping must defer to an already-owned native target");
 Check(defaults.ResolveLobbyAnimationTarget(1207) == "001297" && defaults.SelectedSkins["001107"] == "001107",
     "Lobby animation switch should be independent from the Skin-button selection");
 Check(defaults.Resolve(1002, 1002) == 1002 && defaults.Next(1002, 1002) == "001092", "Sword Queen should offer Crimson Lotus");
