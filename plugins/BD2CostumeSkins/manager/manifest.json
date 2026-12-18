@@ -1,0 +1,16 @@
+{
+  "id": "skins",
+  "route": "skins",
+  "icon": "Shirt",
+  "color": "#354e88",
+  "author": "LLsetnow",
+  "install": "install_costume_skins",
+  "uninstall": "uninstall_costume_skins",
+  "confirmation": "removeCostumeSkins",
+  "description": "modLoaderTab.descriptions.costumeSkins",
+  "label": "sidebar.tabs.skins",
+  "namespace": "skinsTab",
+  "sidebar": true,
+  "pageVersion": "1.0.0",
+  "mappingVersion": "1.0.0"
+}
