@@ -1,6 +1,6 @@
 # BrownDustPlugin
 
-Brown Dust 2 的三个配套插件在此独立维护和发布。BD2ModManager 从本仓库安装插件。独立预览器继续由 [BD2ModPreview](https://github.com/LLsetnow/BD2ModPreview) 发布。
+Brown Dust 2 的三个配套插件在此独立维护和发布。[BD2ModManager](https://github.com/LLsetnow/BD2ModManager) 可直接从本仓库安装这些插件。独立预览器继续由 [BD2ModPreview](https://github.com/LLsetnow/BD2ModPreview) 发布。
 
 | 插件 | 用途 | 发布标签 |
 | --- | --- | --- |
