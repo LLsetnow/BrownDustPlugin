@@ -57,6 +57,20 @@ public sealed class SkinSettings
     public bool HasSource(int id) => Enabled && Mappings.Any(row => row.Enabled && row.SourceId == id.ToString("D6"));
 
     // A disabled or removed choice falls back to the base appearance, without changing the saved preference.
+    // Ownership is independent of the currently equipped design.
+    internal bool UseLocal(int source, int equipped, Func<int, bool> owns)
+    {
+        if (!Enabled || (equipped != 0 && equipped != source)) return false;
+        var key = source.ToString("D6");
+        var enabled = false;
+        foreach (var row in Mappings) {
+            if (row.SourceId != key) continue;
+            if (owns(int.Parse(row.TargetId))) return false;
+            enabled |= row.Enabled;
+        }
+        return enabled;
+    }
+
     public int Resolve(int source, int nativeDesign)
     {
         var key = source.ToString("D6");

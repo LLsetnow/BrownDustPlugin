@@ -12,12 +12,24 @@ SkinSettings SampleSettings() => new SkinSettings
 };
 
 var defaults = SkinSettings.Defaults();
-Check(defaults.Enabled && defaults.Mappings.Count == 16, "Bundled settings should enable all 16 mappings");
+Check(defaults.Enabled && defaults.Mappings.Count == 20, "Bundled settings should enable all 20 mappings");
+Check(defaults.Resolve(1002, 1002) == 1002 && defaults.Next(1002, 1002) == "001092", "Sword Queen should offer Crimson Lotus");
+defaults.SelectedSkins["001002"] = "001092";
+Check(defaults.Resolve(1002, 1002) == 1092 && defaults.Next(1002, 1092) == "001002", "Crimson Lotus should cycle back to Sword Queen");
+defaults.SelectedSkins["001002"] = "001002";
 Check(defaults.SelectedSkins.Count(pair => pair.Key != pair.Value) == 12, "Bundled settings should select 12 alternate skins");
 Check(defaults.Resolve(306, 306) == 396, "Bundled settings should use the current game selection");
 Check(defaults.Resolve(1107, 1107) == 1107, "Bundled settings should preserve an original skin selection");
 Check(defaults.Resolve(3604, 3604) == 3604 && defaults.Next(3604, 3604) == "003694", "Bundled settings should include 003604 -> 003694");
 Check(defaults.Resolve(67502, 67502) == 67502 && defaults.Next(67502, 67502) == "067592", "Bundled settings should include 067502 -> 067592");
+
+foreach (var pair in new[] { (3802, 3892), (3604, 3694), (1002, 1092) }) {
+    var (source, target) = pair;
+    Check(!defaults.UseLocal(source, 0, id => id == target), "Owned but unequipped must remain native");
+    Check(!defaults.UseLocal(source, source, id => id == target), "Owned base design must remain native");
+    Check(!defaults.UseLocal(source, target, _ => false), "Equipped design must remain native before inventory loads");
+    Check(defaults.UseLocal(source, 0, _ => false), "Unowned mapping should remain available");
+}
 
 var settings = SampleSettings();
 settings.Validate();
