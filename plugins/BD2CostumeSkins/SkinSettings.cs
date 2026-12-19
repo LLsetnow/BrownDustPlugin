@@ -86,6 +86,26 @@ public sealed class SkinSettings
             ? int.Parse(selected) : source;
     }
 
+    // ItemIconBase.SetItem selects itemType 45 (PrestigeSkin) vs 11 (Costume) from
+    // CostumeDBInfo.IsUsePrestigeSkin, which only checks server-owned DesignId.
+    // Local mappings leave DesignId == 0, so a mapped prestige design must switch
+    // itemType to 45 and any unmapped/non-table design falls back to source.
+    internal (int ItemType, int ItemId) ResolveInventorySlot(
+        int source,
+        int equipped,
+        int resolvedDesign,
+        bool nativePrestige,
+        Func<int, bool> owns,
+        Func<int, bool> isPrestigeSkin,
+        Func<int, bool> isCostumeTable)
+    {
+        if (nativePrestige) return (45, resolvedDesign);
+        if (!UseLocal(source, equipped, owns) || resolvedDesign == source) return (11, resolvedDesign);
+        if (isPrestigeSkin(resolvedDesign)) return (45, resolvedDesign);
+        if (isCostumeTable(resolvedDesign)) return (11, resolvedDesign);
+        return (11, source);
+    }
+
     // Lobby skill animations are selected by costume design id, not by the
     // CostumeDBInfo that the Skin button uses. They therefore use their own
     // per-mapping switch, gated by the master switch and the mapping switch.

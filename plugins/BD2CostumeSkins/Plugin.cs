@@ -15,7 +15,7 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.1")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.2")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
@@ -23,6 +23,8 @@ public sealed class Plugin : BaseUnityPlugin
     private SkinSettings settings = new SkinSettings();
     private readonly HashSet<int> validDesigns = new HashSet<int>();
     private Func<int, PrestigeSkinDBInfo> skinLookup = null!;
+    private Func<int, PrestigeSkinTable>? prestigeTableLookup;
+    private Func<int, CostumeTable>? costumeTableLookup;
     private readonly HashSet<int> nativeLogged = new HashSet<int>();
     private bool lookupWarning;
 
@@ -78,10 +80,16 @@ public sealed class Plugin : BaseUnityPlugin
         settingsPath = Path.Combine(Paths.PluginPath, "BD2CostumeSkins", "settings.json");
         try {
             var types = typeof(CostumeDBInfo).Assembly.GetTypes();
-            var lookup = types.SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
-                .Single(m => m.ReturnType == typeof(PrestigeSkinDBInfo) && m.GetParameters().Length == 1
-                    && m.GetParameters()[0].ParameterType == typeof(int));
+            var staticLookups = types
+                .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
+                .Where(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(int))
+                .ToArray();
+            var lookup = staticLookups.Single(m => m.ReturnType == typeof(PrestigeSkinDBInfo));
             skinLookup = (Func<int, PrestigeSkinDBInfo>)Delegate.CreateDelegate(typeof(Func<int, PrestigeSkinDBInfo>), lookup);
+            var prestigeLookupMethod = staticLookups.Single(m => m.ReturnType == typeof(PrestigeSkinTable));
+            prestigeTableLookup = (Func<int, PrestigeSkinTable>)Delegate.CreateDelegate(typeof(Func<int, PrestigeSkinTable>), prestigeLookupMethod);
+            var costumeLookupMethod = staticLookups.Single(m => m.ReturnType == typeof(CostumeTable));
+            costumeTableLookup = (Func<int, CostumeTable>)Delegate.CreateDelegate(typeof(Func<int, CostumeTable>), costumeLookupMethod);
             var candidates = types
                 .SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic))
                 .Where(m => m.ReturnType == typeof(CostumeDesignTable) && m.GetParameters().Length == 1).ToArray();
@@ -100,8 +108,11 @@ public sealed class Plugin : BaseUnityPlugin
             var viewer = typeof(CharCostumeUI).GetMethods(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
                 .Single(m => m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(CutsceneViewerUI));
             harmony.Patch(viewer, transpiler: new HarmonyMethod(typeof(Plugin), nameof(ViewerTranspiler)));
+            var setSlot = AccessTools.Method(typeof(CostumeSlotSetting), nameof(CostumeSlotSetting.SetSlot))
+                ?? throw new MissingMethodException("CostumeSlotSetting.SetSlot");
+            harmony.Patch(setSlot, transpiler: new HarmonyMethod(typeof(Plugin), nameof(SlotTranspiler)));
             hooksReady = true;
-            Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model and skill viewer. Version " + Info.Metadata.Version);
+            Logger.LogInfo("Skin hooks ready: native Skin button, illustration/background, SD model, inventory slot and skill viewer. Version " + Info.Metadata.Version);
             TryInstallLobbyAnimationHooks();
         } catch (Exception ex) {
             harmony.UnpatchSelf(); settings = new SkinSettings();
@@ -282,6 +293,51 @@ public sealed class Plugin : BaseUnityPlugin
             yield return code;
         }
         if (count != 2) throw new InvalidOperationException("Skill viewer code changed; skin hook is incompatible");
+    }
+
+    private bool IsPrestigeSkin(int id) => prestigeTableLookup != null && prestigeTableLookup(id) != null;
+
+    private bool IsCostumeEntry(int id) => costumeTableLookup != null && costumeTableLookup(id) != null;
+
+    private (int ItemType, int ItemId) ResolveInventorySlot(CostumeDBInfo db)
+    {
+        var design = db.CostumeDesignId;
+        try {
+            return settings.ResolveInventorySlot(db.Id, db.DesignId, design, db.IsUsePrestigeSkin,
+                Owns, IsPrestigeSkin, IsCostumeEntry);
+        } catch (Exception ex) {
+            if (!lookupWarning) Logger.LogWarning("Skin inventory slot fallback, using native UI: " + ex.GetType().Name);
+            lookupWarning = true;
+            return db.IsUsePrestigeSkin ? (45, db.DesignId != 0 ? db.DesignId : db.Id) : (11, db.Id);
+        }
+    }
+
+    private static bool SlotUsesPrestigeSkin(CostumeDBInfo db) =>
+        instance != null ? instance.ResolveInventorySlot(db).ItemType == 45 : db.IsUsePrestigeSkin;
+
+    private static int SlotCostumeDesignId(CostumeDBInfo db) =>
+        instance != null ? instance.ResolveInventorySlot(db).ItemId : db.CostumeDesignId;
+
+    internal static IEnumerable<CodeInstruction> SlotTranspiler(IEnumerable<CodeInstruction> instructions)
+    {
+        var isPrestige = AccessTools.Method(typeof(CostumeDBInfo), "get_IsUsePrestigeSkin");
+        var designId = AccessTools.Method(typeof(CostumeDBInfo), "get_CostumeDesignId");
+        var slotUsesPrestige = AccessTools.Method(typeof(Plugin), nameof(SlotUsesPrestigeSkin));
+        var slotDesignId = AccessTools.Method(typeof(Plugin), nameof(SlotCostumeDesignId));
+        var count = 0;
+        foreach (var code in instructions) {
+            if (code.Calls(isPrestige)) {
+                code.operand = slotUsesPrestige;
+                code.opcode = OpCodes.Call;
+                count++;
+            } else if (code.Calls(designId)) {
+                code.operand = slotDesignId;
+                code.opcode = OpCodes.Call;
+                count++;
+            }
+            yield return code;
+        }
+        if (count != 2) throw new InvalidOperationException("Inventory slot code changed; skin hook is incompatible");
     }
 
     private void Reload()

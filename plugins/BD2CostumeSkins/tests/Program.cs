@@ -21,6 +21,18 @@ Check(defaults.ResolveLobbyAnimationTarget(3802, _ => false) == "003892",
     "Unowned target should keep its lobby animation mapping");
 Check(defaults.Mappings.All(m => defaults.ResolveLobbyAnimationTarget(int.Parse(m.SourceId), id => id == int.Parse(m.TargetId)) == null),
     "Every bundled mapping must defer to an already-owned native target");
+Check(defaults.ResolveInventorySlot(1207, 0, 1297, false, _ => false, id => id == 1297, id => id == 1207) == (45, 1297),
+    "Mapped prestige design in inventory slot must use itemType 45 so ItemIconBase resolves PrestigeSkinTable");
+Check(defaults.ResolveInventorySlot(1107, 0, 1107, false, _ => false, id => id == 1197, id => id == 1107) == (11, 1107),
+    "Mapped costume set back to base appearance in inventory slot must stay itemType 11");
+Check(defaults.ResolveInventorySlot(1207, 1297, 1297, true, id => id == 1297, id => id == 1297, id => id == 1207) == (45, 1297),
+    "Native equipped prestige skin must preserve itemType 45");
+Check(defaults.ResolveInventorySlot(1207, 0, 1207, false, id => id == 1297, id => id == 1297, id => id == 1207) == (11, 1207),
+    "Owned but unequipped prestige skin must stay native itemType 11");
+Check(defaults.ResolveInventorySlot(202, 0, 202, false, _ => false, _ => false, id => id == 202) == (11, 202),
+    "Unmapped costume must stay itemType 11");
+Check(defaults.ResolveInventorySlot(1207, 0, 1288, false, _ => false, _ => false, id => id == 1207) == (11, 1207),
+    "Custom non-table design must fall back to base costume id for itemType 11");
 Check(defaults.ResolveLobbyAnimationTarget(1207) == "001297" && defaults.SelectedSkins["001107"] == "001107",
     "Lobby animation switch should be independent from the Skin-button selection");
 Check(defaults.Resolve(1002, 1002) == 1002 && defaults.Next(1002, 1002) == "001092", "Sword Queen should offer Crimson Lotus");
