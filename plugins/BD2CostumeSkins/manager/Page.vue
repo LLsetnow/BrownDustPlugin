@@ -129,16 +129,12 @@ async function commit(change: Change) {
 const enabledCount = computed(() => settings.value?.mappings.filter(row => row.enabled).length ?? 0)
 function enable(row: Mapping) {
   if (!settings.value) return
-  if (!row.enabled && settings.value.selectedSkins[row.sourceId] === row.targetId) settings.value.selectedSkins[row.sourceId] = row.sourceId
   void commit({ type: 'updateMapping', sourceId: row.sourceId, targetId: row.targetId, enabled: row.enabled })
 }
 function setAllMappings(enabled: boolean) {
   if (!settings.value) return
   settings.value.mappings.forEach(row => {
     row.enabled = enabled
-    if (!enabled && settings.value?.selectedSkins[row.sourceId] === row.targetId) {
-      settings.value.selectedSkins[row.sourceId] = row.sourceId
-    }
   })
   void commit({ type: 'setAllMappings', enabled })
 }
