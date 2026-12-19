@@ -11,6 +11,6 @@
   "label": "sidebar.tabs.skins",
   "namespace": "skinsTab",
   "sidebar": true,
-  "pageVersion": "1.0.0",
+  "pageVersion": "1.0.1",
   "mappingVersion": "1.0.0"
 }
