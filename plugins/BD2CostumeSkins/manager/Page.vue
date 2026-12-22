@@ -183,6 +183,7 @@ onBeforeRouteLeave(async () => { await saveQueue })
             <button class="small-action" :disabled="busy" @click="setAllMappings(true)">{{ t('common.actions.enableAll') }}</button>
           </div>
         </div>
+        <p class="text-xs text-text-secondary">{{ t('skinsTab.savedAppearanceHelp') }}</p>
         <div class="mapping-grid">
           <article
             v-for="row in settings.mappings"
@@ -214,6 +215,15 @@ onBeforeRouteLeave(async () => { await saveQueue })
                   </p>
                   <p class="text-[11px] font-mono text-text-muted pt-0.5">
                     {{ row.sourceId }} → {{ row.targetId }}
+                  </p>
+                  <p class="text-xs text-text-secondary break-words">
+                    {{ t('skinsTab.savedAppearance', {
+                      name: !settings.selectedSkins[row.sourceId]
+                        ? t('skinsTab.notSelected')
+                        : settings.selectedSkins[row.sourceId] === row.sourceId
+                          ? t('skinsTab.original', { id: row.sourceId })
+                          : title(settings.selectedSkins[row.sourceId]!)
+                    }) }}
                   </p>
                 </div>
                 <ToggleSwitch

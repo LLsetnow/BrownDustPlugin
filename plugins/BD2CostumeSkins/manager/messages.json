@@ -17,7 +17,10 @@
     "modActionFailed": "Mod operation failed",
     "modsEnabled": "{count} / {total} enabled",
     "configureMods": "Configure mods",
-    "configureModsFor": "Configure skin mods for {name}"
+    "configureModsFor": "Configure skin mods for {name}",
+    "savedAppearance": "Saved appearance: {name}",
+    "notSelected": "Not selected",
+    "savedAppearanceHelp": "Enabling a mapping does not switch your saved appearance. Use Skin on the in-game character page to switch. Lobby skill animations are controlled separately."
   },
   "ja_JP": {
     "title": "スキン割り当て",
@@ -37,7 +40,10 @@
     "modActionFailed": "Mod の操作に失敗しました",
     "modsEnabled": "{count} / {total} 有効",
     "configureMods": "Mod を設定",
-    "configureModsFor": "{name}のスキン Mod を設定"
+    "configureModsFor": "{name}のスキン Mod を設定",
+    "savedAppearance": "保存済みの外見：{name}",
+    "notSelected": "未選択",
+    "savedAppearanceHelp": "割り当てを有効にしても、保存済みの外見は変わりません。ゲーム内のキャラクター画面で Skin を押して切り替えます。ロビーのスキル演出は別に設定されます。"
   },
   "ko_KR": {
     "title": "스킨 매핑",
@@ -57,7 +63,10 @@
     "modActionFailed": "모드 작업 실패",
     "modsEnabled": "{count} / {total}개 활성화됨",
     "configureMods": "모드 설정",
-    "configureModsFor": "{name} 스킨 모드 설정"
+    "configureModsFor": "{name} 스킨 모드 설정",
+    "savedAppearance": "저장된 외형: {name}",
+    "notSelected": "선택 안 함",
+    "savedAppearanceHelp": "매핑을 켜도 저장된 외형은 바뀌지 않습니다. 게임 내 캐릭터 화면에서 Skin을 눌러 전환하세요. 로비 스킬 연출은 별도로 적용됩니다."
   },
   "pt_BR": {
     "title": "Mapeamentos de skins",
@@ -77,7 +86,10 @@
     "modActionFailed": "Falha na operação do mod",
     "modsEnabled": "{count} / {total} ativados",
     "configureMods": "Configurar mods",
-    "configureModsFor": "Configurar mods de visual para {name}"
+    "configureModsFor": "Configurar mods de visual para {name}",
+    "savedAppearance": "Aparência salva: {name}",
+    "notSelected": "Não selecionada",
+    "savedAppearanceHelp": "Ativar um mapeamento não troca a aparência salva. Use Skin na tela do personagem no jogo para trocar. As animações de habilidade do lobby são controladas separadamente."
   },
   "zh_CN": {
     "title": "皮肤映射",
@@ -97,7 +109,10 @@
     "modActionFailed": "模组操作失败",
     "modsEnabled": "{count} / {total} 已启用",
     "configureMods": "配置模组",
-    "configureModsFor": "为{name}配置皮肤模组"
+    "configureModsFor": "为{name}配置皮肤模组",
+    "savedAppearance": "已保存的外观：{name}",
+    "notSelected": "未选择",
+    "savedAppearanceHelp": "开启映射不会切换已保存的外观。可在游戏角色页点击 Skin 切换；大厅技能动画独立控制。"
   },
   "zh_TW": {
     "title": "造型映射",
@@ -117,6 +132,9 @@
     "modActionFailed": "模組操作失敗",
     "modsEnabled": "{count} / {total} 已啟用",
     "configureMods": "設定模組",
-    "configureModsFor": "為{name}設定造型模組"
+    "configureModsFor": "為{name}設定造型模組",
+    "savedAppearance": "已儲存的外觀：{name}",
+    "notSelected": "未選擇",
+    "savedAppearanceHelp": "啟用映射不會切換已儲存的外觀。可在遊戲角色頁點選 Skin 切換；大廳技能演出獨立控制。"
   }
 }
