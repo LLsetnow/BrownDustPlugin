@@ -1,0 +1,162 @@
+type CensorshipManager/ὪὩὤὮὧὫὪὧὯὭὧ CensorshipManager/ὤὢὡὭὫὥὡὤὪὡὬ=1 CensorshipManager/ὨὬὠὣὤὮὬὯὪὬὪ=0.571428571428571
+type ὧὨὯὥὡὫὫὫὮὡὦ ὢὮὭὦὭὡὩὬὫὪὩ=0.875 ὥὣὨὨὢὠὠὬὥὫὮ=0.533333333333333
+type ὭὤὩὨὢὠὮὭὪὮὫ ὥὩὬὣὧὭὩὯὭὥὧ=1 ὠὭὡὭὦὥὣὥὥὣὥ=0.307692307692308
+type SpineInteractionPoint/LongPressSettingData/ὤὭὢὩὫὦὫὨὪὭὠ SpineInteractionPoint/LongPressSettingData/ὡὪὥὩὧὫὮὦὣὥὥ=1
+type SpineInteractionPoint/ὡὡὭὣὯὮὢὩὢὧὥ SpineInteractionPoint/ὫὪὯὯὥὮὨὩὩὡὣ=1
+type ὭὪὭὣὮὥὥὥὩὯὥ ὦὮὦὫὢὧὯὮὥὢὤ=1 ὪὬὦὨὮὫὫὬὢὢὨ=0.357142857142857
+type ὥὬὬὣὦὩὡὤὨὢὠ ὬὩὯὫὮὬὥὮὣὠὢ=0.956521739130435 ὨὥὯὯὢὮὮὨὨὫὨ=0.397260273972603
+type ὩὫὣὠὫὩὡὢὯὢὨ ὧὭὥὭὪὬὤὪὤὩὤ=1 ὦὫὪὬὩὣὯὠὠὧὪ=0.555555555555556
+type ὫὥὬὩὭὧὫὢὥὪὤ ὢὤὩὣὣὥὯὣὣὢὧ=1 ὦὭὪὩὬὢὤὭὢὫὧ=0.545454545454545
+type ὦὨὥὢὧὯὨὣὩὭὪ ὬὧὮὪὫὫὢὫὧὦὠ=1 ὦὢὯὤὭὦὮὨὢὧὭ=0.75
+type ὩὧὤὣὢὧὪὩὧὥὨ ὥὭὢὮὮὢὧὩὪὠὣ=1 ὬὯὡὠὣὫὠὧὠὪὧ=0.439678284182306
+type ὪὮὨὤὤὢὯὤὩὡὨ ὤὯὪὣὤὦὢὢὣὪὬ=1 ὠὪὢὪὪὪὫὬὩὬὨ=0.468085106382979
+type ὡὦὥὬὠὠὥὯὤὢὯ ὦὭὣὧὨὣὤὩὧὭὬ=1 ὢὩὨὦὧὣὤὭὡὪὡ=0.429667519181586
+type ὫὢὠὮὤὢὫὭὤὭὥ ὬὣὭὯὪὢὫὣὤὮὨ=1 ὩὢὧὬὨὯὮὭὮὥὮ=0.857142857142857
+type ὣὫὩὢὪὬὣὣὠὣὧ ὢὠὤὠὬὯὮὢὠὧὠ=1 ὬὠὤὯὢὯὠὤὠὬὬ=0.714285714285714
+type ὢὠὦὣὭὧὭὪὠὡὫ ὣὩὩὡὧὬὮὯὬὭὬ=1 ὪὨὤὧὤὭὬὥὤὪὯ=0.444444444444444
+type ὧὨὣὨὣὫὦὭὠὯὪ ὣὫὧὣὤὢὬὥὣὧὦ=1 ὬὪὡὮὯὨὯὦὮὤὡ=0.482758620689655
+type ὧὨὣὨὣὫὦὭὠὯὪ/ὠὫὣὣὡὮὭὬὦὭὦ ὣὫὧὣὤὢὬὥὣὧὦ/ὨὤὯὢὧὡὮὦὣὫὪ=1 ὣὫὧὣὤὢὬὥὣὧὦ/ὠὨὬὣὠὢὫὩὢὨὥ=0.292682926829268
+type ὤὤὭὭὭὦὯὩὢὤὡ ὡὠὣὯὫὩὡὢὨὡὧ=1
+type ὬὥὠὢὮὪὥὬὥὥὪ ὭὬὡὦὮὨὢὣὬὢὤ=1 ὮὤὢὨὦὢὦὠὤὠὮ=0.631578947368421
+type ὧὢὥὮὢὯὦὮὨὧὫ ὤὠὤὧὠὪὥὦὯὤὢ=1 ὬὮὣὮὧὩὧὯὠὬὪ=0.391752577319588
+type CensorshipManager/ὤὫὨὢὨὯὡὧὣὬὮ CensorshipManager/ὨὬὠὣὤὮὬὯὪὬὪ=1 CensorshipManager/ὤὢὡὭὫὥὡὤὪὡὬ=0.571428571428571
+type ὬὣὤὬὡὮὧὧὧὪὦ ὦὢὠὡὬὦὢὬὧὧὫ=1 ὠὯὬὫὤὥὢὥὪὬὪ=0.425806451612903
+type ὫὨὨὣὠὥὢὠὪὮὣ ὬὮὣὮὧὩὧὯὠὬὪ=0.99702380952381 ὤὠὤὧὠὪὥὦὯὤὢ=0.393103448275862
+type ὡὬὢὠὯὫὤὥὩὯὪ ὢὠὢὤὪὭὪὠὣὮὠ=1 ὡὧὪὮὫὥὧὪὭὡὤ=0.5
+type ὠὭὤὧὤὢὬὦὫὢὪ ὦὪὭὦὣὪὠὡὠὮὠ=1 ὣὫὩὠὠὡὧὥὩὧὦ=0.4
+type SpineInteractionPoint/ὧὪὭὫὭὬὥὬὯὡὨ SpineInteractionPoint/ὧὠὠὥὤὫὧὨὢὣὩ=1 SpineInteractionPoint/ὡὤὪὠὩὮὤὫὮὡὣ=0
+type ὧὢὣὥὤὬὬὠὩὨὬ ὮὧὥὭὫὧὮὭὦὥὩ=0.75 ὭὡὯὢὭὯὠὫὬὪὢ=0.242424242424242
+type gamfs.Thread.TimerManager/ὢὡὠὬὦὮὢὡὬὮὤ gamfs.Thread.TimerManager/ὢὪὢὮὧὡὤὩὫὯὤ=1 gamfs.Thread.TimerManager/ὣὬὧὥὫὪὩὯὮὯὭ=0.105263157894737
+type ὬὢὩὮὠὫὨὨὦὦὥ ὤὡὯὡὢὦὤὤὤὨὢ=0.993377483443709 ὡὬὤὠὩὤὧὥὣὩὩ=0.148148148148148
+type ὦὯὪὬὢὪὮὬὪὪὦ ὮὧὭὧὮὤὤὡὬὢὪ=1 ὣὫὩὠὠὡὧὥὩὧὦ=0.25
+type ὥὩὭὯὯὠὤὦὩὣὯ ὢὠὥὠὫὩὨὬὤὬὥ=1 ὧὯὡὡὫὪὠὡὩὢὡ=0.407766990291262
+type ὫὮὨὡὤὯὮὫὧὫὫ ὮὯὤὧὣὫὯὧὪὦὯ=1 ὠὪὢὪὪὪὫὬὩὬὨ=0.395348837209302
+type ὪὮὣὫὮὮὣὩὥὯὠ ὡὦὥὮὣὦὦὢὥὠὣ=1 ὮὥὩὪὨὮὠὦὠὥὯ=0.352941176470588
+type ὡὤὫὤὩὫὮὬὯὤὢ ὥὦὩὠὩὬὤὦὤὣὣ=1 ὩὩὡὦὥὧὭὣὥὢὤ=0.214285714285714
+type ὪὯὥὤὭὧὭὢὦὭὥ ὨὬὬὤὧὫὩὤὯὦὢ=1 ὣὧὭὯὨὧὭὯὨὯὤ=0.205128205128205
+type ὩὠὪὧὦὤὣὯὩὨὠ ὤὪὬὫὤὤὤὧὢὣὭ=1 ὣὫὩὠὠὡὧὥὩὧὦ=0.2
+type SpineInteractionPoint/GyroSettingData/ὥὨὩὡὤὠὯὯὫὨὯ SpineInteractionPoint/GyroSettingData/ὫὤὢὣὠὫὨὠὢὪὩ=1
+type Rhythm.SpineHandlerSerializable/ὢὩὯὦὪὦὤὮὤὮὭ Rhythm.SpineHandlerSerializable/ὠὯὧὦὫὬὬὥὧὪὥ=1
+reflection	DatingInteractions	System.Void SpineInteractionUI::ὣὮὢὮὭὦὤὫὠὣὨ(System.Int32)	System.Void SpineInteractionUI::ὠὦὪὯὬὥὮὧὤὯὣ(System.Int32)
+reflection	DatingInteractions	System.Collections.IEnumerator SpineInteractionActionController::ὡὬὤὮὠὫὣὮὪὠὬ()	System.Collections.IEnumerator SpineInteractionActionController::ὬὬὬὬὥὮὩὫὤὪὫ()
+reflection	DatingInteractions	System.Collections.IEnumerator SpineInteractionActionController::ὫὠὭὠὦὩὠὧὥὩὢ()	System.Collections.IEnumerator SpineInteractionActionController::ὦὩὮὬὮὢὭὥὦὦὦ()
+reflection	DatingInteractions	System.Void SpineInteractionRecordController::ὠὧὡὬὣὩὪὣὩὦὨ(System.Int32)	System.Void SpineInteractionRecordController::ὩὭὡὫὡὯὥὭὯὪὪ(System.Int32)
+reflection	DatingInteractions	System.Void SpineInteractionUI::ὮὣὯὨὬὬὫὩὦὥὨ()	System.Void SpineInteractionUI::ὠὣὯὡὮὢὠὬὩὭὯ()
+reflection	DatingInteractions	System.Collections.IEnumerator SpineInteractionActionController::ὪὬὧὬὡὧὢὤὥὣὨ()	System.Collections.IEnumerator SpineInteractionActionController::ὬὭὮὣὥὡὫὢὪὩὡ()
+reflection	DatingInteractions	System.Void SpineInteractionActionController::ὦὣὥὡὣὬὫὫὣὦὪ(SpineInteractionPoint,System.String,System.Boolean,System.Action)	System.Void SpineInteractionActionController::ὢὮὨὪὦὭὫὦὧὧὭ(SpineInteractionPoint,System.String,System.Boolean,System.Action)
+reflection	DatingInteractions	System.Void SpineInteractionActionController::ὮὪὪὣὭὣὬὨὨὨὦ(SpineInteractionPoint,System.Int32,System.Boolean,System.Boolean,System.Boolean)	System.Void SpineInteractionActionController::ὬὫὬὫὠὩὡὬὠὠὧ(SpineInteractionPoint,System.Int32,System.Boolean,System.Boolean,System.Boolean)
+reflection	DatingInteractions	System.Void SpineInteractionActionController::ὠὥὣὬὯὨὨὭὮὦὭ(SpineInteractionPoint,SpineInteractionPoint/ὡὡὭὣὯὮὢὩὢὧὥ)	System.Void SpineInteractionActionController::ὭὨὬὫὬὡὩὮὪὤὪ(SpineInteractionPoint,SpineInteractionPoint/ὫὪὯὯὥὮὨὩὩὡὣ)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὩὨὬὮὠὪὢὫὡὫὩ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὤὠὤὧὠὪὥὦὯὤὢ::ὥὢὨὢὥὧὭὫὦὢὨ(System.String,System.Action`1<UnityEngine.GameObject>)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὡὣὦὭὣὤὪὫὩὡὦ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὤὠὤὧὠὪὥὦὯὤὢ::ὡὦὯὭὥὡὩὭὡὥὫ(System.String,System.Action`1<UnityEngine.GameObject>)
+reflection	SpineReplacer	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὧὬὫὦὧὦὫὠὧὭὦ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὤὠὤὧὠὪὥὦὯὤὢ::ὮὠὢὮὪὫὫὮὢὯὯ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)
+adapted System.Void BrownDustX.HarmonyPatches.DatingInteractions::PlayIdle(SpineInteractionActionController,SpineAnimationObject,System.Int32) to Spine.TrackEntry SpineAnimationObject::SetSpineAnimationExternal(System.String,System.Int32,System.Boolean,System.Boolean,System.Action`1<Spine.TrackEntry>)
+member	ὬὥὠὢὮὪὥὬὥὥὪ InventoryManageUI::ὣὥὢὠὮὯὢὩὭὩὤ	ὭὬὡὦὮὨὢὣὬὢὤ InventoryManageUI::ὦὩὦὫὧὬὣὤὧὩὡ	GearExport::ShowButtonInEquipmentScreenOnly
+member	System.String ὧὢὥὮὢὯὦὮὨὧὫ::ὨὠὨὬὮὫὤὬὬὯὨ(System.String)	System.String ὤὠὤὧὠὪὥὦὯὤὢ::ὢὫὣὮὯὣὫὠὪὧὪ(System.String)	SpecialContent::GetJaydensFools
+member	System.Int32 SpineInteractionActionController::ὧὭὮὣὫὭὠὦὭὨὪ	System.Int32 SpineInteractionActionController::ὡὬὣὣὫὠὦὡὡὩὮ	DatingInteractions::OnSetup
+member	Spine.Unity.SkeletonGraphic SpineAnimationObject::ὩὨὩὭὨὡὪὬὯὥὠ	Spine.Unity.SkeletonGraphic SpineAnimationObject::ὬὧὧὬὡὨὨὦὩὯὯ	DatingInteractions::OnToolbarFinalizer
+member	System.Int32 SpineInteractionActionController::ὠὫὣὪὫὯὣὮὠὠὩ	System.Int32 SpineInteractionActionController::ὠὮὪὣὭὬὦὫὭὯὩ	DatingInteractions::OnToolbarFinalizer
+member	System.Void SpineInteractionUI::ὣὮὢὮὭὦὤὫὠὣὨ(System.Int32)	System.Void SpineInteractionUI::ὠὦὪὯὬὥὮὧὤὯὣ(System.Int32)	DatingInteractions::RebuildToolbar
+member	SpineAnimationObject SpineInteractionActionController::ὢὣὡὯὯὪὮὥὣὠὦ	SpineAnimationObject SpineInteractionActionController::ὧὧὣὫὯὡὡὪὫὯὦ	DatingInteractions::ResetSkin
+member	System.Void SpineInteractionActionController::ὤὤὨὨὢὪὣὣὨὩὠ()	System.Void SpineInteractionActionController::ὭὣὮὥὢὣὦὥὨὩὠ()	DatingInteractions::ResetSkin
+member	System.Void SpineInteractionActionController::ὮὡὨὢὫὭὫὩὠὦὤ(System.Boolean)	System.Void SpineInteractionActionController::ὡὡὭὯὫὦὨὭὧὭὦ(System.Boolean)	DatingInteractions::OnToolClickFinalizer
+member	System.Int32 SpineInteractionActionController::ὦὭὯὠὬὡὣὨὨὡὢ	System.Int32 SpineInteractionActionController::ὦὨὤὨὭὩὯὭὫὧὪ	DatingInteractions::TakeOutAfterError
+member	System.Collections.Generic.Dictionary`2<Spine.Unity.SkeletonGraphic,UnityEngine.Vector3> SpineInteractionActionController::ὢὢὢὬὩὣὧὭὠὮὬ	System.Collections.Generic.Dictionary`2<Spine.Unity.SkeletonGraphic,UnityEngine.Vector3> SpineInteractionActionController::ὦὢὢὤὪὪὬὤὨὥὡ	DatingInteractions::PutSpinesBack
+member	Proto.Design.common.LobbySettingItemTable ὬὣὤὬὡὮὧὧὧὪὦ::ὨὨὭὫὮὩὭὯὩὡὨ(System.Int32)	Proto.Design.common.LobbySettingItemTable ὦὢὠὡὬὦὢὬὧὧὫ::ὦὣὭὢὤὥὪὩὭὠὯ(System.Int32)	DatingInteractions::PrefabName
+member	SpineInteractionGroup SpineInteractionActionController::ὧὮὨὨὮὥὦὢὧὠὮ	SpineInteractionGroup SpineInteractionActionController::ὮὬὧὮὧὢὬὫὭὡὥ	DatingInteractions::UnconvertScene
+member	System.Boolean SpineInteractionActionController::ὢὦὥὠὪὣὪὤὫὥὦ	System.Boolean SpineInteractionActionController::ὮὫὨὨὬὭὯὬὩὮὥ	DatingInteractions::UnconvertScene
+member	System.Void ὫὨὨὣὠὥὢὠὪὮὣ::ὡὫὡὦὠὭὢὡὫὠὨ(System.String,System.Boolean,System.Action`1<NoticeUI>)	System.Void ὬὮὣὮὧὩὧὯὠὬὪ::ὢὨὦὩὮὡὤὡὢὥὭ(System.String,System.Boolean,System.Action`1<NoticeUI>)	DatingInteractions::OnStartRecord
+member	System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<SpineInteractionPoint>> SpineInteractionActionController::ὫὤὤὠὧὥὬὨὪὩὢ	System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<SpineInteractionPoint>> SpineInteractionActionController::ὯὥὨὪὪὣὨὠὧὨὦ	DatingInteractions::CheckPrepared
+member	SpineInteractionPoint SpineInteractionActionController::ὧὥὩὫὫὯὫὣὠὠὩ	SpineInteractionPoint SpineInteractionActionController::ὫὯὭὯὤὠὭὩὧὡὫ	DatingInteractions::RepairPoints
+member	System.Single SpineInteractionPoint::ὨὤὢὥὫὪὪὧὭὪὨ	System.Single SpineInteractionPoint::ὦὦὮὭὣὢὥὩὯὣὨ	DatingInteractions::OnBeginDragPrefix
+member	System.Boolean SpineInteractionActionController::ὬὧὮὬὡὥὨὬὦὥὪ	System.Boolean SpineInteractionActionController::ὬὩὧὡὮὭὮὡὡὥὪ	DatingInteractions::OnBeginDragPostfix
+member	System.Collections.Generic.List`1<System.Int32> SpineInteractionPoint::ὧὤὭὬὭὠὠὮὢὬὥ	System.Collections.Generic.List`1<System.Int32> SpineInteractionPoint::ὡὩὣὤὭὠὠὧὬὤὢ	DatingInteractions::EndDrag
+member	System.Void SpineInteractionPoint::ὯὤὯὦὦὬὠὤὨὪὯ()	System.Void SpineInteractionPoint::ὤὭὡὨὭὨὢὢὯὬὪ()	DatingInteractions::EndDrag
+member	System.Single SpineInteractionPoint::ὣὭὭὩὣὠὦὥὬὬὠ	System.Single SpineInteractionPoint::ὪὡὡὧὦὣὤὦὩὦὡ	DatingInteractions::OnLongPressPrefix
+member	System.Boolean SpineInteractionPoint::ὡὤὦὥὡὣὫὣὮὣὬ	System.Boolean SpineInteractionPoint::ὥὫὧὮὫὧὩὣὮὠὪ	DatingInteractions::OnLongPressPrefix
+member	UnityEngine.Coroutine SpineInteractionActionController::ὧὨὤὥὡὪὯὮὥὦὫ	UnityEngine.Coroutine SpineInteractionActionController::ὫὡὢὡὨὠὦὫὤὣὤ	DatingInteractions::OnLongPressPostfix
+member	SpineInteractionPoint/ὧὪὭὫὭὬὥὬὯὡὨ SpineInteractionPoint::ὬὠὩὣὤὯὦὬὤὭὠ	SpineInteractionPoint/ὧὠὠὥὤὫὧὨὢὣὩ SpineInteractionPoint::ὤὠὢὦὯὯὯὪὬὤὪ	DatingInteractions::WaitHoldGoesOn
+member	System.Func`5<System.Int32,System.Int32,System.Boolean,System.Boolean,System.Boolean> SpineInteractionPoint/ὧὪὭὫὭὬὥὬὯὡὨ::ὣὤὢὫὮὡὮὨὩὡὫ	System.Func`5<System.Int32,System.Int32,System.Boolean,System.Boolean,System.Boolean> SpineInteractionPoint/ὧὠὠὥὤὫὧὨὢὣὩ::ὣὬὤὪὮὯὤὪὥὠὬ	DatingInteractions::WaitHoldGoesOn
+member	System.Void SpineInteractionPoint::ὫὠὮὣὢὥὧὯὢὠὠ()	System.Void SpineInteractionPoint::ὪὧὠὪὫὯὬὨὭὤὥ()	DatingInteractions::WaitHoldGoesOn
+member	System.Void SpineInteractionActionController::ὧὫὤὢὡὢὧὩὡὮὯ()	System.Void SpineInteractionActionController::ὯὢὭὮὩὢὭὦὯὠὯ()	DatingInteractions::QuietPoint
+member	System.Void SpineInteractionActionController::ὩὡὭὭὦὮὣὣὢὩὢ(SpineInteractionPoint)	System.Void SpineInteractionActionController::ὢὫὡὥὭὣὣὩὡὬὧ(SpineInteractionPoint)	DatingInteractions::StopPressLoop
+member	System.Void SpineInteractionUI::ὨὪὦὬὠὭὨὢὥὢὢ(System.String,System.String)	System.Void SpineInteractionUI::ὪὪὭὧὯὪὥὯὣὨὤ(System.String,System.String)	DatingInteractions::PlaySound
+member	System.Nullable`1<FMOD.Studio.EventInstance> SpineInteractionUI::ὥὣὩὨὧὩὨὪὦὡὦ	System.Nullable`1<FMOD.Studio.EventInstance> SpineInteractionUI::ὭὪὪὤὫὯὢὦὯὣὣ	DatingInteractions::PlaySound
+member	System.Void SpineInteractionUI::ὢὦὪὯὣὣὩὩὠὡὮ()	System.Void SpineInteractionUI::ὣὫὩὡὠὥὥὯὯὪὭ()	DatingInteractions::StopGameSounds
+member	System.Void SpineInteractionUI::ὬὧὯὢὧὬὫὫὫὠὣ()	System.Void SpineInteractionUI::ὧὡὯὦὣὣὤὧὠὠὦ()	DatingInteractions::StopGameSounds
+member	System.Void SpineInteractionActionController::ὠὮὧὭὮὭὨὬὧὡὯ(System.Int32)	System.Void SpineInteractionActionController::ὥὥὢὯὯὡὮὨὪὠὣ(System.Int32)	DatingInteractions::ShowGroupSpine
+member	System.Void SpineInteractionActionController::ὣὨὥὥὢὠὢὢὬὨὯ(System.Int32)	System.Void SpineInteractionActionController::ὩὫὡὩὫὡὬὡὧὢὥ(System.Int32)	DatingInteractions::ShowGroupSpine
+member	System.String SpineInteractionActionController::ὮὣὩὭὫὠὣὣὯὪὧ(System.Int32)	System.String SpineInteractionActionController::ὧὩὨὧὪὦὤὮὢὫὩ(System.Int32)	DatingInteractions::PlayIdle
+member	Proto.Design.common.SpineInteractionToolbarTable ὧὢὣὥὤὬὬὠὩὨὬ::ὩὢὬὠὣὧὢὥὭὪὯ(System.Int32)	Proto.Design.common.SpineInteractionToolbarTable ὮὧὥὭὫὧὮὭὦὥὩ::ὤὧὫὮὦὥὪὡὪὫὣ(System.Int32)	DatingInteractions::IsGameTool
+member	System.Void InteractionToolbarItem::ὫὡὬὩὯὥὣὦὥὧὣ(System.Int32)	System.Void InteractionToolbarItem::ὦὪὬὢὯὢὨὥὭὠὡ(System.Int32)	DatingInteractions::OnSetItem
+member	T ὫὨὨὣὠὥὢὠὪὮὣ::ὦὭὪὪὢὨὠὩὢὬὥ()	T ὬὮὣὮὧὩὧὯὠὬὪ::ὬὬὮὤὩὣὬὬὧὬὥ()	DatingInteractions::FallbackIconTool
+member	ὭὪὭὣὮὥὥὥὩὯὥ<InteractionToolbarItem> SpineInteractionUI::ὬὠὦὡὯὫὩὢὣὫὦ	ὦὮὦὫὢὧὯὮὥὢὤ<InteractionToolbarItem> SpineInteractionUI::ὭὪὠὤὡὢὫὫὮὪὥ	DatingInteractions::ClearToolbarIcons
+member	System.Collections.Generic.List`1<T> ὭὪὭὣὮὥὥὥὩὯὥ::ὪὬὤὤὬὤὢὫὧὣὨ	System.Collections.Generic.List`1<T> ὦὮὦὫὢὧὯὮὥὢὤ::ὥὤὥὮὪὥὮὦὣὢὮ	DatingInteractions::ClearToolbarIcons
+member	SpineInteractionActionController SpineInteractionHintController::ὬὣὣὨὬὮὤὨὫὢὧ	SpineInteractionActionController SpineInteractionHintController::ὩὤὥὮὩὪὤὦὫὨὯ	FatedGuestHintsAlways::SupplyHintForCompletedGuest
+member	System.Boolean SpineInteractionHintController::ὤὡὪὭὤὬὯὮὨὦὫ(System.Int32,System.Int32,System.Int32)	System.Boolean SpineInteractionHintController::ὫὡὤὬὦὦὭὫὯὡὦ(System.Int32,System.Int32,System.Int32)	FatedGuestHintsAlways::SupplyHintForCompletedGuest
+member	Proto.Net.CharDBInfo CharListLoopScrollItem::ὨὨὩὯὣὧὩὪὥὧὫ	Proto.Net.CharDBInfo CharListLoopScrollItem::ὠὫὮὮὦὨὩὮὯὪὪ	FiendHunterCharOrdering::FixNumbering
+member	ὬὢὩὮὠὫὨὨὦὦὥ ὫὥὬὩὭὧὫὢὥὪὤ::ὧὪὯὡὨὧὢὫὫὦὩ	ὤὡὯὡὢὦὤὤὤὨὢ ὢὤὩὣὣὥὯὣὣὢὧ::ὪὤὨὫὤὤὬὩὪὧὩ	IllustBackgrounds::Apply
+member	ὦὯὪὬὢὪὮὬὪὪὦ ὫὥὬὩὭὧὫὢὥὪὤ::ὤὡὮὦὦὭὡὧὢὬὫ	ὮὧὭὧὮὤὤὡὬὢὪ ὢὤὩὣὣὥὯὣὣὢὧ::ὥὭὠὢὦὣὥὩὧὨὮ	IllustBackgrounds::Apply
+member	System.Int32 ὫὥὬὩὭὧὫὢὥὪὤ::ὤὧὧὡὧὡὬὤὪὮὬ	System.Int32 ὢὤὩὣὣὥὯὣὣὢὧ::ὪὤὪὧὫὢὤὤὪὧὦ	IllustBackgrounds::Apply
+member	System.Int32 ὬὣὤὬὡὮὧὧὧὪὦ::ὩὪὭὩὡὦὧὥὢὠὪ(System.Int32)	System.Int32 ὦὢὠὡὬὦὢὬὧὧὫ::ὡὯὦὦὥὮὢὦὬὫὭ(System.Int32)	IllustBackgrounds::Apply
+member	System.Int32 ὫὥὬὩὭὧὫὢὥὪὤ::ὮὥὭὪὤὧὯὬὨὤὡ	System.Int32 ὢὤὩὣὣὥὯὣὣὢὧ::ὦὨὦὢὪὤὮὮὪὣὦ	IllustBackgrounds::Apply
+member	Proto.Design.common.CostumeDesignTable ὥὩὭὯὯὠὤὦὩὣὯ::ὡὯὫὣὠὫὣὢὮὠὦ(System.Int32)	Proto.Design.common.CostumeDesignTable ὢὠὥὠὫὩὨὬὤὬὥ::ὧὥὨὥὯὭὠὪὮὠὪ(System.Int32)	IllustBackgrounds::Apply
+member	ὫὥὬὩὭὧὫὢὥὪὤ ὦὨὥὢὧὯὨὣὩὭὪ::ὥὩὧὨὨὠὧὢὤὤὧ	ὢὤὩὣὣὥὯὣὣὢὧ ὬὧὮὪὫὫὢὫὧὦὠ::ὮὨὦὡὢὯὡὦὯὦὦ	IllustBackgrounds::CurrentSlot
+member	System.Collections.Generic.List`1<ὦὨὥὢὧὯὨὣὩὭὪ> MenuUI::ὥὤὪὢὯὮὠὠὥὭὪ	System.Collections.Generic.List`1<ὬὧὮὪὫὫὢὫὧὦὠ> MenuUI::ὯὣὡὧὬὠὬὡὩὠὩ	IllustBackgrounds::Lobby
+member	System.Int32 MenuUI::ὩὨὫὧὢὥὩὨὬὣὫ	System.Int32 MenuUI::ὫὢὨὡὢὥὭὮὣὧὠ	IllustBackgrounds::Lobby
+member	System.Collections.Generic.List`1<ὦὨὥὢὧὯὨὣὩὭὪ> LobbySettingUI::ὥὤὪὢὯὮὠὠὥὭὪ	System.Collections.Generic.List`1<ὬὧὮὪὫὫὢὫὧὦὠ> LobbySettingUI::ὯὣὡὧὬὠὬὡὩὠὩ	IllustBackgrounds::LobbySettings
+member	System.Int32 LobbySettingUI::ὩὨὫὧὢὥὩὨὬὣὫ	System.Int32 LobbySettingUI::ὫὢὨὡὢὥὭὮὣὧὠ	IllustBackgrounds::LobbySettings
+member	ὦὨὥὢὧὯὨὣὩὭὪ LobbySettingPreviewUI::ὩὤὤὢὨὬὨὡὠὠὢ	ὬὧὮὪὫὫὢὫὧὦὠ LobbySettingPreviewUI::ὨὡὨὮὭὥὫὪὡὩὩ	IllustBackgrounds::LobbySettingsPreview
+member	ὫὥὬὩὭὧὫὢὥὪὤ LobbySettingSlotItemComponent_Background::ὪὦὦὭὣὢὡὡὮὤὯ	ὢὤὩὣὣὥὯὣὣὢὧ LobbySettingSlotItemComponent_Background::ὯὩὩὦὩὡὡὨὨὨὦ	IllustBackgrounds::LobbySettingsSlot
+member	System.Boolean MenuUI::ὪὭὯὪὡὭὢὤὨὭὥ	System.Boolean MenuUI::ὥὤὨὢὭὢὨὡὡὢὪ	LobbySubtitles::BetterVoiceLinesSubtitlesThickness
+member	System.Void ὪὯὥὤὭὧὭὢὦὭὥ::ὧὧὯὤὬὨὢὠὯὤὣ(ὩὠὪὧὦὤὣὯὩὨὠ,System.String)	System.Void ὨὬὬὤὧὫὩὤὯὦὢ::ὨὥὣὡὤὯὮὤὦὣὠ(ὤὪὬὫὤὤὤὧὢὣὭ,System.String)	OriginalGameBugFixes::ResetAllLocalSpineInteractions
+member	UnityEngine.GameObject LoadingUI::ὡὤὤὭὡὫὧὭὭὮὭ	UnityEngine.GameObject LoadingUI::ὣὦὨὩὯὤὩὣὨὢὢ	SkillCutsceneTweaks::FindLoadingImage
+member	T ὤὤὭὭὭὦὯὩὢὤὡ::ὤὦὣὨὯὢὢὫὠὠὦ()	T ὡὠὣὯὫὩὡὢὨὡὧ::ὪὠὮὥὯὠὬὠὥὦὫ()	SkillCutsceneTweaks::RefreshShowBgIllust
+member	System.String StoryMenuInfoBgIllustViewer::ὣὧὤὦὠὣὩὪὪὡὢ	System.String StoryMenuInfoBgIllustViewer::ὠὪὥὧὥὠὮὠὨὬὦ	SkillCutsceneTweaks::RefreshShowBgIllust
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὧὬὫὦὧὦὫὠὧὭὦ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὤὠὤὧὠὪὥὦὯὤὢ::ὮὠὢὮὪὫὫὮὢὯὯ(System.Int32,System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass10_0::<GetDatingIllustSpinePrefab>b__1
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὩὨὬὮὠὪὢὫὡὫὩ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὤὠὤὧὠὪὥὦὯὤὢ::ὥὢὨὢὥὧὭὫὦὢὨ(System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass8_0::<GetIllustSpinePrefab>b__1
+member	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὧὢὥὮὢὯὦὮὨὧὫ::ὡὣὦὭὣὤὪὫὩὡὦ(System.String,System.Action`1<UnityEngine.GameObject>)	UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.GameObject> ὤὠὤὧὠὪὥὦὯὤὢ::ὡὦὯὭὥὡὩὭὡὥὫ(System.String,System.Action`1<UnityEngine.GameObject>)	<>c__DisplayClass9_0::<GetSpecialIllustSpinePrefab>b__1
+member	UnityEngine.UI.MaskableGraphic SpineInteractionPoint::ὫὣὬὥὤὨὬὪὢὥὡ	UnityEngine.UI.MaskableGraphic SpineInteractionPoint::ὨὣὫὨὦὡὯὮὥὪὨ	TouchPointsDriver::SyncPoints
+Harmony	InventoryManageUI::ὯὦὣὩὦὭὢὣὢὧὯ	InventoryManageUI::ὧὥὫὣὫὣὨὣὣὯὧ
+Harmony	ὥὬὬὣὦὩὡὤὨὢὠ::ὣὡὦὢὭὬὭὩὮὡὬ	ὬὩὯὫὮὬὥὮὣὠὢ::ὮὭὭὣὨὯὩὢὥὧὣ
+Harmony	SpineInteractionHintController::ὩὠὡὦὤὠὫὨὠὥὣ	SpineInteractionHintController::ὢὯὯὭὬὧὥὡὠὩὡ
+Harmony	SpineInteractionHintController::ὫὤὧὣὦὮὩὠὪὥὡ	SpineInteractionHintController::ὤὯὢὭὧὡὥὣὤὣὢ
+Harmony	SpineInteractionHintController::ὬὭὮὢὨὢὠὡὡὯὤ	SpineInteractionHintController::ὪὤὭὬὭὫὣὡὭὯὯ
+Harmony	MenuUI::ὩὪὧὧὣὫὠὯὣὮὢ	MenuUI::ὠὥὪὡὢὪὬὥὥὪὡ
+Harmony	LobbySettingUI::ὫὡὭὫὩὤὩὨὢὠὮ	LobbySettingUI::ὬὪὬὬὨὫὥὬὦὯὦ
+Harmony	LobbySettingPreviewUI::ὡὨὫὨὥὢὩὮὪὭὦ	LobbySettingPreviewUI::ὬὮὬὧὪὫὧὬὡὠὢ
+Harmony	LobbySettingSlotItemComponent_Background::ὯὠὥὤὡὠὥὡὮὬὡ	LobbySettingSlotItemComponent_Background::ὪὤὢὨὧὩὮὤὭὧὨ
+Harmony	CharUI::ὠὬὠὪὠὬὩὩὨὢὬ	CharUI::ὮὨὮὫὯὯὬὡὤὦὡ
+Harmony	CharManageSpineController::ὠὬὠὪὠὬὩὩὨὢὬ	CharManageSpineController::ὮὨὮὫὯὯὬὡὤὦὡ
+Harmony	MenuUI::ὧὦὫὨὧὭὧὣὦὢὠ	MenuUI::ὨὫὧὢὣὯὣὮὠὮὭ
+Harmony	LobbySettingPreviewUI::ὪὨὧὤὣὦὡὠὮὬὭ	LobbySettingPreviewUI::ὭὫὫὤὬὤὯὪὬὨὧ
+Harmony	LobbySettingUI::ὪὨὧὤὣὦὡὠὮὬὭ	LobbySettingUI::ὭὫὫὤὬὤὯὪὬὨὧ
+Harmony	LoadingUI::ὩὧὣὠὡὣὠὦὨὣὩ	LoadingUI::ὡὣὥὠὥὦὨὢὯὦὬ
+ordered	System.Void SpineInteractionUI::ὣὮὢὮὭὦὤὫὠὣὨ(System.Int32)	System.Void SpineInteractionUI::ὠὦὪὯὬὥὮὧὤὯὣ(System.Int32)
+ordered	System.Collections.IEnumerator SpineInteractionActionController::ὡὬὤὮὠὫὣὮὪὠὬ()	System.Collections.IEnumerator SpineInteractionActionController::ὬὬὬὬὥὮὩὫὤὪὫ()
+ordered	System.Collections.IEnumerator SpineInteractionActionController::ὫὠὭὠὦὩὠὧὥὩὢ()	System.Collections.IEnumerator SpineInteractionActionController::ὦὩὮὬὮὢὭὥὦὦὦ()
+ordered	System.Collections.IEnumerator SpineInteractionActionController::ὪὬὧὬὡὧὢὤὥὣὨ()	System.Collections.IEnumerator SpineInteractionActionController::ὬὭὮὣὥὡὫὢὪὩὡ()
+field use	System.Int32 SpineInteractionActionController::ὧὭὮὣὫὭὠὦὭὨὪ	System.Int32 SpineInteractionActionController::ὡὬὣὣὫὠὦὡὡὩὮ	24
+field use	System.Int32 SpineInteractionActionController::ὠὫὣὪὫὯὣὮὠὠὩ	System.Int32 SpineInteractionActionController::ὠὮὪὣὭὬὦὫὭὯὩ	260
+ordered	System.Void SpineInteractionUI::ὣὮὢὮὭὦὤὫὠὣὨ(System.Int32)	System.Void SpineInteractionUI::ὠὦὪὯὬὥὮὧὤὯὣ(System.Int32)
+field use	System.Int32 SpineInteractionActionController::ὦὭὯὠὬὡὣὨὨὡὢ	System.Int32 SpineInteractionActionController::ὦὨὤὨὭὩὯὭὫὧὪ	56
+field use	System.Boolean SpineInteractionActionController::ὢὦὥὠὪὣὪὤὫὥὦ	System.Boolean SpineInteractionActionController::ὮὫὨὨὬὭὯὬὩὮὥ	16
+field use	System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<SpineInteractionPoint>> SpineInteractionActionController::ὫὤὤὠὧὥὬὨὪὩὢ	System.Collections.Generic.Dictionary`2<System.Int32,System.Collections.Generic.List`1<SpineInteractionPoint>> SpineInteractionActionController::ὯὥὨὪὪὣὨὠὧὨὦ	73,5
+field use	SpineInteractionPoint SpineInteractionActionController::ὧὥὩὫὫὯὫὣὠὠὩ	SpineInteractionPoint SpineInteractionActionController::ὫὯὭὯὤὠὭὩὧὡὫ	8
+field use	System.Single SpineInteractionPoint::ὨὤὢὥὫὪὪὧὭὪὨ	System.Single SpineInteractionPoint::ὦὦὮὭὣὢὥὩὯὣὨ	14
+field use	System.Boolean SpineInteractionActionController::ὬὧὮὬὡὥὨὬὦὥὪ	System.Boolean SpineInteractionActionController::ὬὩὧὡὮὭὮὡὡὥὪ	14,5,4
+ordered	System.Single SpineInteractionPoint::ὣὭὭὩὣὠὦὥὬὬὠ	System.Single SpineInteractionPoint::ὪὡὡὧὦὣὤὦὩὦὡ
+field use	System.Boolean SpineInteractionPoint::ὡὤὦὥὡὣὫὣὮὣὬ	System.Boolean SpineInteractionPoint::ὥὫὧὮὫὧὩὣὮὠὪ	8,3,3
+ordered	UnityEngine.Coroutine SpineInteractionActionController::ὧὨὤὥὡὪὯὮὥὦὫ	UnityEngine.Coroutine SpineInteractionActionController::ὫὡὢὡὨὠὦὫὤὣὤ
+ordered	System.Void SpineInteractionUI::ὨὪὦὬὠὭὨὢὥὢὢ(System.String,System.String)	System.Void SpineInteractionUI::ὪὪὭὧὯὪὥὯὣὨὤ(System.String,System.String)
+ordered	System.Nullable`1<FMOD.Studio.EventInstance> SpineInteractionUI::ὥὣὩὨὧὩὨὪὦὡὦ	System.Nullable`1<FMOD.Studio.EventInstance> SpineInteractionUI::ὭὪὪὤὫὯὢὦὯὣὣ
+ordered	System.String SpineInteractionActionController::ὮὣὩὭὫὠὣὣὯὪὧ(System.Int32)	System.String SpineInteractionActionController::ὧὩὨὧὪὦὤὮὢὫὩ(System.Int32)
+field use	ὬὢὩὮὠὫὨὨὦὦὥ ὫὥὬὩὭὧὫὢὥὪὤ::ὧὪὯὡὨὧὢὫὫὦὩ	ὤὡὯὡὢὦὤὤὤὨὢ ὢὤὩὣὣὥὯὣὣὢὧ::ὪὤὨὫὤὤὬὩὪὧὩ	24,10
+field use	ὦὯὪὬὢὪὮὬὪὪὦ ὫὥὬὩὭὧὫὢὥὪὤ::ὤὡὮὦὦὭὡὧὢὬὫ	ὮὧὭὧὮὤὤὡὬὢὪ ὢὤὩὣὣὥὯὣὣὢὧ::ὥὭὠὢὦὣὥὩὧὨὮ	24,10
+field use	System.Int32 ὫὥὬὩὭὧὫὢὥὪὤ::ὤὧὧὡὧὡὬὤὪὮὬ	System.Int32 ὢὤὩὣὣὥὯὣὣὢὧ::ὪὤὪὧὫὢὤὤὪὧὦ	24,16,14
+field use	System.Int32 ὫὥὬὩὭὧὫὢὥὪὤ::ὮὥὭὪὤὧὯὬὨὤὡ	System.Int32 ὢὤὩὣὣὥὯὣὣὢὧ::ὦὨὦὢὪὤὮὮὪὣὦ	24,16,16
+field use	System.Collections.Generic.List`1<ὦὨὥὢὧὯὨὣὩὭὪ> MenuUI::ὥὤὪὢὯὮὠὠὥὭὪ	System.Collections.Generic.List`1<ὬὧὮὪὫὫὢὫὧὦὠ> MenuUI::ὯὣὡὧὬὠὬὡὩὠὩ	313,22
+field use	System.Int32 MenuUI::ὩὨὫὧὢὥὩὨὬὣὫ	System.Int32 MenuUI::ὫὢὨὡὢὥὭὮὣὧὠ	342,8,8,7,5,4
+field use	System.Collections.Generic.List`1<ὦὨὥὢὧὯὨὣὩὭὪ> LobbySettingUI::ὥὤὪὢὯὮὠὠὥὭὪ	System.Collections.Generic.List`1<ὬὧὮὪὫὫὢὫὧὦὠ> LobbySettingUI::ὯὣὡὧὬὠὬὡὩὠὩ	211,4,4,4,4,4,4,4,3,3
+field use	System.Int32 LobbySettingUI::ὩὨὫὧὢὥὩὨὬὣὫ	System.Int32 LobbySettingUI::ὫὢὨὡὢὥὭὮὣὧὠ	77
+field use	System.Boolean MenuUI::ὪὭὯὪὡὭὢὤὨὭὥ	System.Boolean MenuUI::ὥὤὨὢὭὢὨὡὡὢὪ	33,3,3
+wrote 39 type refs, 66 member names, 20 literals

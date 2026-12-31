@@ -56,11 +56,12 @@ static class Port {
         "BrownDustX.HarmonyPatches.LobbyDecorationsLimit",
         "BrownDustX.HarmonyPatches.Minigame_SlapSlapPop",
         "BrownDustX.HarmonyPatches.NoToCensorship",
+        "BrownDustX.HarmonyPatches.ContentVersions",
         "BrownDustX.HarmonyPatches.SlapSlapPopNetworkBypass"
     };
-    const string OldGame = "2.41.12";
-    const string NewGame = "2.41.13";
-    const string LocalVersion = "2.41.13.1";
+    const string OldGame = "2.41.13";
+    const string NewGame = "2.42.10";
+    const string LocalVersion = "2.42.10.1";
     static string ConvertVersion(string value) {
         return value.Replace(OldGame + ".1", LocalVersion).Replace(OldGame, NewGame);
     }
@@ -115,6 +116,15 @@ static class Port {
         var members=Members(newType).ToArray();
         var sig=Sig(oldMember);
         var candidates=members.Where(m=>Sig(m)==sig).ToArray();
+        if(oldMember.DeclaringType.Name=="SpineInteractionUI" && oldMember.Name=="ὮὣὯὨὬὬὫὩὦὥὨ")
+            return candidates.Cast<MethodDefinition>().Single(m=>m.IsVirtual && m.HasBody &&
+                m.Body.Instructions.Any(i=>i.Operand is MethodReference && ((MethodReference)i.Operand).Name=="SetInteractionIndex"));
+        if(oldMember.DeclaringType.Name=="SpineInteractionHintController" &&
+           oldMember.Name=="ὫὤὧὣὦὮὩὠὪὥὡ") {
+            return candidates.Cast<MethodDefinition>().Single(m=>m.HasBody &&
+                new[]{"IsSettedClick","IsSettedDrag","IsSettedLongPress"}.All(name=>
+                m.Body.Instructions.Any(i=>i.Operand is MethodReference && ((MethodReference)i.Operand).Name==name)));
+        }
         if(candidates.Length==1) return candidates[0];
         if(candidates.Length==0) throw new InvalidOperationException("Missing signature for "+oldMember.FullName+" in "+newType.FullName);
         if(oldMember is MethodDefinition) {
@@ -192,7 +202,7 @@ static class Port {
         gen.Append(end);
         var start=main.Methods.Single(m=>m.Name=="Start");
         var startPoint=start.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="StartGetModsCoroutine");
-        Mark(start,startPoint,report,"Standalone PC 2.41.13: mod discovery started.");
+        Mark(start,startPoint,report,"Standalone PC 2.42.10: mod discovery started.");
         var startHandler=start.Body.ExceptionHandlers.Single(e=>e.HandlerType==ExceptionHandlerType.Catch);
         var ex=new VariableDefinition(startHandler.CatchType);
         start.Body.Variables.Add(ex);
@@ -204,7 +214,7 @@ static class Port {
         AddAfter(startGen,first,new [] {startGen.Create(OpCodes.Ldarg_0),startGen.Create(OpCodes.Call,getter),startGen.Create(OpCodes.Ldloc,ex),startGen.Create(OpCodes.Callvirt,logError)});
         var patch=spine.Methods.Single(m=>m.Name=="Patch");
         var patchPoint=patch.Body.Instructions.Single(i=>i.Operand is MethodReference&&((MethodReference)i.Operand).Name=="PatchAll");
-        Mark(patch,patchPoint,report,"Standalone PC 2.41.13: standing, special and dating Spine hooks installed.");
+        Mark(patch,patchPoint,report,"Standalone PC 2.42.10: standing, special and dating Spine hooks installed.");
         var patchGen=patch.Body.GetILProcessor();
         foreach(var handler in patch.Body.ExceptionHandlers.Where(e=>e.HandlerType==ExceptionHandlerType.Catch)) {
             if(handler.HandlerStart.OpCode!=OpCodes.Pop) throw new InvalidOperationException("Spine catch shape");
@@ -284,6 +294,16 @@ static class Port {
         var typeMaps=new Dictionary<string,string>();
         var pTypes=p.GetTypes().Where(Active).ToArray();
         var pMethods=pTypes.SelectMany(t=>t.Methods).Where(m=>m.HasBody).ToArray();
+        // Remove only reviewed, parameterless entry points for excluded features.
+        foreach(var fn in pMethods) foreach(var inst in fn.Body.Instructions) {
+            var method=inst.Operand as MethodReference;
+            if(method==null || !OutOfScope.Contains(method.DeclaringType.FullName)) continue;
+            if(inst.OpCode!=OpCodes.Call || method.HasThis || method.HasParameters || method.ReturnType.FullName!="System.Void" ||
+                (method.Name!="Patch" && method.Name!="UpdateVoiceOptionsVisibility"))
+                throw new InvalidOperationException("Unexpected reference to excluded code: "+fn.FullName+" "+method.FullName);
+            inst.OpCode=OpCodes.Nop;
+            inst.Operand=null;
+        }
         var targets=p.GetTypeReferences().Concat(pTypes.SelectMany(t=>t.CustomAttributes.Concat(t.Methods.SelectMany(m=>m.CustomAttributes)))
             .Where(a=>a.AttributeType.FullName=="HarmonyLib.HarmonyPatch")
             .SelectMany(a=>a.ConstructorArguments).Select(a=>a.Value).OfType<TypeReference>());
@@ -312,11 +332,19 @@ static class Port {
             }
             if(!Obf(value)) continue;
             var mode=fn.DeclaringType.Name;
-            if (mode!="SpineReplacer" && mode!="LobbyDecorationsLimit")
+            if (mode!="SpineReplacer" && mode!="LobbyDecorationsLimit" && mode!="DatingInteractions")
                 throw new InvalidOperationException("Unknown reflection call site "+fn.FullName);
             var target=fn.Body.Instructions.Where(i=>i.OpCode.Code==Code.Ldtoken).Select(i=>i.Operand as TypeReference)
                 .Where(t=>t!=null && Scope(t)=="Assembly-CSharp")
                 .Select(t=>t.FullName).Distinct().ToArray();
+            if (mode=="DatingInteractions") {
+                if(fn.Name=="PatchPoints" || fn.Name=="StageChangeMoveNext")
+                    target=new [] {"SpineInteractionActionController"};
+                else if(fn.Name=="PatchGuards")
+                    target=new [] {"SpineInteractionActionController","SpineInteractionRecordController","SpineInteractionUI"};
+                else if(fn.Name=="EnsurePatched") target=new [] {"SpineInteractionUI"};
+                else throw new InvalidOperationException("Unreviewed dating binding "+fn.FullName);
+            }
             var names=oldMembers[value].Where(m=>target.Contains(m.DeclaringType.FullName)).Where(m=>mode!="SpineReplacer" || (m is MethodDefinition && ((MethodDefinition)m).ReturnType.FullName.Contains("AsyncOperationHandle") && ((MethodDefinition)m).Parameters.Any(x=>x.ParameterType.FullName=="System.Action`1<UnityEngine.GameObject>") && ((MethodDefinition)m).Parameters.Any(x=>x.ParameterType.FullName=="System.String"))).ToArray();
             if(names.Length!=1) throw new InvalidOperationException("Reflection name failed to resolve for "+fn.FullName+": "+value+" targets "+string.Join("|",target)+" options "+string.Join("|",oldMembers[value].Select(v=>v.FullName)));
             var before=names[0];
@@ -327,13 +355,27 @@ static class Port {
             literalRewrites.Add(Tuple.Create(inst,match.Name));
             Console.WriteLine("reflection\t"+mode+"\t"+before.FullName+"\t"+match.FullName);
         }
+        // 2.42.10 now returns a TrackEntry. The legacy idle call ignores it.
+        foreach(var fn in pMethods) foreach(var inst in fn.Body.Instructions.ToArray()) {
+            var call=inst.Operand as MethodReference;
+            if(call==null || call.DeclaringType.FullName!="SpineAnimationObject" || call.Name!="SetSpineAnimationExternal") continue;
+            if(fn.DeclaringType.Name!="DatingInteractions" || fn.Name!="PlayIdle" || call.ReturnType.FullName!="System.Void" ||
+               (inst.OpCode!=OpCodes.Call && inst.OpCode!=OpCodes.Callvirt)) throw new InvalidOperationException(fn.FullName);
+            var replacement=newTypes["SpineAnimationObject"].Methods.Single(m=>m.Name==call.Name && m.HasThis &&
+                m.ReturnType.FullName=="Spine.TrackEntry" && m.Parameters.Select(x=>x.ParameterType.FullName)
+                .SequenceEqual(call.Parameters.Select(x=>x.ParameterType.FullName)));
+            var il=fn.Body.GetILProcessor();
+            inst.Operand=p.ImportReference(replacement);
+            il.InsertAfter(inst,il.Create(OpCodes.Pop));
+            Console.WriteLine("adapted "+fn.FullName+" to "+replacement.FullName);
+        }
         var seen=new HashSet<int>();
         var memberRewrites=new List<Tuple<MemberReference,string>>();
         int errors=0;
         foreach(var fn in pMethods) foreach(var inst in fn.Body.Instructions) {
             var item=inst.Operand as MemberReference;
             var generic=item as GenericInstanceMethod; if(generic!=null)item=generic.ElementMethod;
-            if(item==null || item is TypeReference || item.DeclaringType==null || Scope(item.DeclaringType)!="Assembly-CSharp" || !seen.Add(item.MetadataToken.ToInt32())) continue;
+            if(item==null || item.MetadataToken.RID==0 || item is TypeReference || item.DeclaringType==null || Scope(item.DeclaringType)!="Assembly-CSharp" || !seen.Add(item.MetadataToken.ToInt32())) continue;
             var oldMember=(MemberReference)item.Resolve();
             if(oldMember==null) throw new InvalidOperationException("Could not resolve old reference "+item.FullName);
             var oldFull=oldMember.DeclaringType.FullName;
@@ -357,17 +399,14 @@ static class Port {
         foreach(var change in memberRewrites) change.Item1.Name=change.Item2;
         foreach(var change in literalRewrites) change.Item1.Operand=change.Item2;
         var main=pTypes.Single(t=>t.FullName=="BrownDustX.BrownDustX");
-        foreach(var retired in main.Methods.Single(m=>m.Name=="PatchAll").Body.Instructions.Where(i=>i.OpCode==OpCodes.Call && OutOfScope.Contains(((MethodReference)i.Operand).DeclaringType.FullName))) {
-            retired.OpCode=OpCodes.Nop;
-            retired.Operand=null;
-        }
         foreach(var type in p.Types.Where(t=>OutOfScope.Contains(t.FullName)).ToArray()) p.Types.Remove(type);
         foreach(var attribute in p.Assembly.CustomAttributes.Concat(pTypes.SelectMany(t=>t.CustomAttributes))) EditVersion(attribute);
         foreach(var field in pTypes.SelectMany(t=>t.Fields)) {
             var s=field.HasConstant?field.Constant as string:null;
             if(s!=null && s.Contains(OldGame)) field.Constant=ConvertVersion(s);
         }
-        if (!main.Methods.Any(m=>m.Name=="ReportPc02")) {
+        // The integrated build already has its own startup and patch error handling.
+        if (!pTypes.Any(t=>t.Name=="DatingInteractions") && !main.Methods.Any(m=>m.Name=="ReportPc02")) {
             AddDiagnostics(p,main,pTypes.Single(t=>t.FullName=="BrownDustX.HarmonyPatches.SpineReplacer"));
             HideRetiredSetting(pTypes.Single(t=>t.FullName=="BrownDustX.Conf"));
         }

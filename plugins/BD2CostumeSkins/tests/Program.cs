@@ -12,8 +12,12 @@ SkinSettings SampleSettings() => new SkinSettings
 };
 
 var defaults = SkinSettings.Defaults();
-Check(defaults.Enabled && defaults.Mappings.Count == 21, "Bundled settings should enable all 21 mappings");
+Check(defaults.Enabled && defaults.Mappings.Count == 22, "Bundled settings should enable all 22 mappings");
 Check(defaults.ResolveLobbyAnimationTarget(1207) == "001297", "Mapped lobby skill animation should use target design");
+Check(defaults.Resolve(3303, 3303) == 3303 && defaults.Next(3303, 3303) == "003393",
+    "New Hire should keep its original appearance and offer Wistful Heart");
+Check(defaults.ResolveLobbyAnimationTarget(3303, id => id == 3393) == null,
+    "Wistful Heart must not duplicate the native entry");
 Check(defaults.ResolveLobbyAnimationTarget(4001) == "004091", "Darian's new mapping should provide its lobby skill animation");
 Check(defaults.ResolveLobbyAnimationTarget(3802, id => id == 3892) == null,
     "Owned target must not remap a source row and create a duplicate lobby entry");

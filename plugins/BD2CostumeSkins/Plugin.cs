@@ -15,7 +15,7 @@ using UnityEngine;
 
 namespace BD2CostumeSkins;
 
-[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.2")]
+[BepInPlugin("local.bd2.costume-skins", "BD2 Costume Skins", "0.2.3")]
 public sealed class Plugin : BaseUnityPlugin
 {
     private static Plugin? instance;
@@ -145,9 +145,10 @@ public sealed class Plugin : BaseUnityPlugin
             lobbyObjCostumeCode = Convert.ToInt32(Enum.Parse(lobbyObjCodeField.FieldType, "Costume"));
             lobbySlotTypeField = dataFields.Single(f => f.FieldType.IsEnum && Enum.GetNames(f.FieldType).Contains("Movie") && Enum.GetNames(f.FieldType).Contains("Illust"));
             lobbySlotMovieCode = Convert.ToInt32(Enum.Parse(lobbySlotTypeField.FieldType, "Movie"));
-            // Field names are obfuscated and changed in game 2.41.13. Keep the
-            // previous spelling as a harmless fallback for the 2.40 builds.
-            lobbyDesignIdField = dataFields.FirstOrDefault(f => f.Name == "ὤὧὧὡὧὡὬὤὪὮὬ")
+            // Both 2.42.10 movie builders store CostumeDesignTable.Id in this Int32 field. Keep
+            // the 2.41 and 2.40 field names for older clients.
+            lobbyDesignIdField = dataFields.FirstOrDefault(f => f.FieldType == typeof(int) && f.Name == "ὪὤὪὧὫὢὤὤὪὧὦ")
+                ?? dataFields.FirstOrDefault(f => f.Name == "ὤὧὧὡὧὡὬὤὪὮὬ")
                 ?? dataFields.FirstOrDefault(f => f.Name == "ὯὬὪὡὩὠὦὥὧὦὮ")
                 ?? throw new MissingFieldException("LobbySettingUI design id field");
 
@@ -156,9 +157,11 @@ public sealed class Plugin : BaseUnityPlugin
             harmony.Patch(init, postfix: new HarmonyMethod(typeof(Plugin), nameof(LobbyAnimationPostfix)));
             // This private builder is called by Init before the tab caches are
             // populated. Patching both is harmless: the remap is idempotent.
-            foreach (var buildName in new[] { "ὬὦὣὪὫὧὯὢὭὥὨ", "ὤὦὫὣὠὢὢὪὢὦὪ" }) {
-                var build = AccessTools.Method(typeof(LobbySettingUI), buildName);
-                if (build != null) harmony.Patch(build, postfix: new HarmonyMethod(typeof(Plugin), nameof(LobbyAnimationPostfix)));
+            foreach (var buildName in new[] { "ὩὦὯὡὨὧὩὠὨὩὨ", "ὬὦὣὪὫὧὯὢὭὥὨ", "ὤὦὫὣὠὢὢὪὢὦὪ" }) {
+                var build = typeof(LobbySettingUI).GetMethod(buildName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+                if (build == null) continue;
+                harmony.Patch(build, postfix: new HarmonyMethod(typeof(Plugin), nameof(LobbyAnimationPostfix)));
+                break;
             }
             lobbyAnimationHooksReady = true;
             Logger.LogInfo("Lobby skill animation hook ready: costume skill cutscenes follow the selected mapping.");

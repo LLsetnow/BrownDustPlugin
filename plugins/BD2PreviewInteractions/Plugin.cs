@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BD2PreviewInteractions;
 
-[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.8")]
+[BepInPlugin(PluginId, "BD2 Preview Interactions", "0.5.9")]
 [BepInDependency("lynesth.bd2.browndustx", BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
@@ -56,7 +56,9 @@ public sealed class Plugin : BaseUnityPlugin
             patches.Patch(SetUiMethod(), prefix: Hook(nameof(PrepareNativeEntries)));
         });
         if (nativePatches != null) nativeRewardPatches = Install("native-reward", InstallNativeRewardHook);
-        if (nativeRewardPatches != null) nativeUnlockPatches = Install("native-unlock", InstallNativeUnlockHook);
+        // Leave episode availability to the game on the three-argument UI.
+        if (nativeRewardPatches != null && SetUiMethod().GetParameters().Length == 2)
+            nativeUnlockPatches = Install("native-unlock", InstallNativeUnlockHook);
         animFallbackPatches = Install("anim-fallback", InstallVersionedAnimFallbackHooks);
     }
 
@@ -78,6 +80,8 @@ public sealed class Plugin : BaseUnityPlugin
     }
 
     private static MethodInfo SetUiMethod() =>
+        // 2.42.10 adds a flag. Keep its value under game control and only bind the first two arguments.
+        AccessTools.Method(typeof(SpineInteractionUI), "SetUI", new[] { typeof(int), typeof(List<int>), typeof(bool) }) ??
         RequireMethod(typeof(SpineInteractionUI), "SetUI", typeof(int), typeof(List<int>));
 
     private static MethodInfo RequireMethod(Type type, string name, params Type[] parameters) =>
@@ -119,7 +123,7 @@ public sealed class Plugin : BaseUnityPlugin
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         // Game builds use different obfuscated names for the point reward helper.
         MethodInfo? claimReward = null;
-        foreach (var name in new[] { "ὫὩὯὭὤὬὬὢὦὥὡ", "ὭὧὩὡὤὢὩὪὯὭὭ", "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
+        foreach (var name in new[] { "ὯὪὦὧὪὪὡὣὨὡὨ", "ὫὩὯὭὤὬὬὢὦὥὡ", "ὭὧὩὡὤὢὩὪὯὭὭ", "ὦὯὢὡὢὭὦὪὡὪὠ", "ὢὫὯὩὡὯὣὭὠὢὧ", "ὥὧὭὤὭὯὤὡὭὩὡ", "ὬὣὥὯὠὩὧὦὦὠὡ" })
         {
             claimReward = controller.GetMethod(name, flags, null, parameters, null);
             if (claimReward != null) break;
