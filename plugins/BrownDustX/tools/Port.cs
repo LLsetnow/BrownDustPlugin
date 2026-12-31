@@ -61,7 +61,7 @@ static class Port {
     };
     const string OldGame = "2.41.13";
     const string NewGame = "2.42.10";
-    const string LocalVersion = "2.42.10.1";
+    const string LocalVersion = "2.42.10";
     static string ConvertVersion(string value) {
         return value.Replace(OldGame + ".1", LocalVersion).Replace(OldGame, NewGame);
     }
@@ -410,7 +410,7 @@ static class Port {
             AddDiagnostics(p,main,pTypes.Single(t=>t.FullName=="BrownDustX.HarmonyPatches.SpineReplacer"));
             HideRetiredSetting(pTypes.Single(t=>t.FullName=="BrownDustX.Conf"));
         }
-        p.Assembly.Name.Version=new Version(LocalVersion);
+        p.Assembly.Name.Version=new Version(LocalVersion.Split('.').Length==3 ? LocalVersion+".0" : LocalVersion);
         p.Mvid=Guid.NewGuid();
         p.Write(args[4]);
         Console.WriteLine("wrote "+typeRewrites.Count+" type refs, "+memberRewrites.Count+" member names, "+literalRewrites.Count+" literals");
