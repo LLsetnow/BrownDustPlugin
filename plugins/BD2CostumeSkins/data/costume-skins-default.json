@@ -127,6 +127,12 @@
       "targetId": "004091",
       "label": "启蒙信使",
       "enabled": true
+    },
+    {
+      "sourceId": "003303",
+      "targetId": "003393",
+      "label": "眷恋的回忆",
+      "enabled": true
     }
   ],
   "selectedSkins": {
